@@ -307,6 +307,26 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
 .aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 16px;margin:10px 0}
 .keyrow{display:flex;gap:6px}.keyrow input{flex:1;min-width:0}
 #aiState.ok{color:light-dark(#1d6b2a,#9be3a8)}#aiState.bad{color:var(--danger)}
+.home-top .homegrah{grid-column:1/-1}.hg td,.hg th{white-space:nowrap}.tag.tag-as{background:light-dark(#fff1dc,#3a2a0c);color:light-dark(#8a4b00,#ffd27a)}
+.lifecard{margin:6px 0 14px}.lifesvg{overflow-x:auto}.lifesvg svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink)}
+.lgsum{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}.lgsum p{margin:4px 0 0}.lgsum.lg-good{border-left-color:#2e8b3d}.lgsum.lg-hard{border-left-color:#c0392b}
+.lgdet{margin-top:10px}.lgdet summary{cursor:pointer;font-weight:700}.lgchips{display:flex;flex-wrap:wrap;gap:3px}
+.lgc{font:700 12px Mukta,sans-serif;padding:1px 7px;border-radius:99px;color:#fff}.lgc.lg-good{background:#2e8b3d}.lgc.lg-mixed{background:#d68910}.lgc.lg-hard{background:#c0392b}.lgc.on{outline:2px solid var(--ink);outline-offset:1px}
+table.lgt tr.now td{background:var(--haldi)}table.lgt td{vertical-align:top}.lgnow{margin:0 0 8px;font-size:15.5px}.lgnow .lgc{margin-left:6px}
+.upbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.upchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font:600 14.5px Mukta,sans-serif;cursor:pointer}
+.upchip.need{border-color:#d68910}.upchip.on{background:var(--red);border-color:var(--red);color:#fff}.upchip.on .dot{outline:1.5px solid #fff}
+.upseg{display:inline-flex;margin:4px 0 10px}
+.upmine{margin:8px 0 12px;border-left:5px solid #2e8b3d}.uplist{margin:6px 0;padding-left:18px}.uplist li{margin:4px 0}.upx{margin-left:6px;font-weight:700;color:var(--danger);background:none;border:0;cursor:pointer;min-width:32px;min-height:32px}
+.uprules{margin:8px 0 12px;max-width:90ch}.uprules summary{cursor:pointer;font-weight:700}
+.upcard{margin:10px 0;max-width:980px}.upcard>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:17px;padding:2px 0}
+.upcard h4{margin:14px 0 4px;color:var(--maroon)}
+.upitems{list-style:none;margin:0;padding:0}.upitems li{border-bottom:1px dotted var(--line)}.upitems label{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;cursor:pointer;line-height:1.45}.upitems input{width:20px;height:20px;min-height:0;min-width:0;padding:0;margin:2px 0 0;flex:none;accent-color:#2e8b3d}.upitems label>span:first-of-type{flex:1}
+.skt{display:inline-block;margin-top:3px;font-size:15px;color:var(--maroon);line-height:1.5}
+.dtag{flex:none;font:700 11.5px Mukta,sans-serif;padding:2px 9px;border-radius:99px;white-space:nowrap;margin-top:3px}.dtag.dE{background:light-dark(#eef6ee,#173a1f);color:light-dark(#1d6b2a,#9be3a8)}.dtag.dM{background:light-dark(#fff4e0,#3a2a0c);color:light-dark(#8a5a00,#ffd27a)}.dtag.dB{background:light-dark(#e9eefc,#18223d);color:light-dark(#2a4a9a,#a9c0ff)}.dtag.dC{background:light-dark(#fdecea,#3d1714);color:light-dark(#a3271b,#ffab9f)}
+.gemv{border-radius:10px;padding:6px 10px;margin:4px 0 6px}.gemv.g-ok{background:light-dark(#eef6ee,#173a1f)}.gemv.g-ask{background:light-dark(#fff4e0,#3a2a0c)}.gemv.g-no{background:light-dark(#fdecea,#3d1714)}
+.kqeasy{border-left:6px solid var(--line);margin-bottom:12px;max-width:900px}.kqeasy ul{margin:6px 0;padding-left:18px}.kqeasy li{margin:3px 0}.kqv{font-size:20px;font-weight:800;margin:4px 0 6px}
+.kqeasy.kq-yes{border-left-color:#2e8b3d}.kqeasy.kq-yes .kqv{color:light-dark(#1d6b2a,#9be3a8)}.kqeasy.kq-mixed{border-left-color:#d68910}.kqeasy.kq-mixed .kqv{color:light-dark(#8a5a00,#ffd27a)}.kqeasy.kq-no{border-left-color:#c0392b}.kqeasy.kq-no .kqv{color:light-dark(#a3271b,#ffab9f)}
 </style>
 </head>
 <body>
@@ -339,6 +359,7 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
       <div class="samplebox" id="sampleBox" hidden><p class="hint" id="sampleNote"></p><button type="button" class="btn" data-new data-t="makeOwn"></button></div>
     </div>
     <div class="card chartcard"><div class="chartbox" id="d1box" aria-live="polite"></div></div>
+    <div class="card homegrah"><h3 data-t="hgT" style="margin-top:2px"></h3><div class="scroll" id="homeGrah"></div><p class="small muted" data-t="hgNote"></p></div>
   </div>
   <div id="tiles"></div>
   <p class="hint" id="t-sub"></p>
@@ -377,6 +398,7 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
   <p class="hint" data-t="kpqNote" style="max-width:80ch"></p>
   <div class="card flat" style="margin-top:12px">
     <div class="mhrow">
+      <label><span data-t="kqTopicL"></span><select id="kpqTopic"></select></label>
       <label><span data-t="kpqNum"></span><input id="kpqN" type="number" min="1" max="249" step="1" inputmode="numeric"></label>
       <label><span data-t="kpqTime"></span><input id="kpqWhen" type="datetime-local"></label>
       <label><span data-t="mhPlaceL"></span><input id="kpqPlace" autocomplete="off"></label>
@@ -638,7 +660,17 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
   <p class="hint" data-t="ppfNote" style="max-width:70ch"></p>
   <div class="btns" style="margin:10px 0"><button class="btn" id="bDocx2" type="button" data-t="download"></button><button class="btn alt" id="bHtml2" type="button" data-t="downloadHtml"></button></div>
   <p class="status" id="dlStatus2" role="status"></p>
+  <div class="card flat lifecard"><h3 style="margin-top:2px" data-t="lgT"></h3><p class="hint" data-t="lgNote" style="max-width:90ch"></p><div id="lifeBox"></div></div>
   <article id="ppfOut" class="ppf"></article>
+  <h2 data-t="upT" style="margin-top:22px"></h2>
+  <p class="hint" data-t="upNote" style="max-width:80ch"></p>
+  <div id="ppfUpay"></div>
+</section>
+
+<section class="screen" id="s-upay" hidden>
+  <h2 data-t="upT"></h2>
+  <p class="hint" data-t="upNote" style="max-width:80ch"></p>
+  <div id="upayBox"></div>
 </section>
 
 <section class="screen report" id="s-report" hidden>
@@ -1945,7 +1977,7 @@ function applyUI() {
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   $('#uiSel').value = ui;
   if (LITE) { $('#s-report').hidden = true; ['#iAsk', '#bAsk', '#askOut'].forEach(q => { $(q).hidden = true; }); document.querySelectorAll('#s-qa [data-t=askTitle],#s-qa [data-t=askNote],#s-qa [data-t=askLabel]').forEach(e => { e.hidden = true; }); $('#t-sub').textContent = t('sub') + ' ' + t('liteNote'); }
-  buildNav();
+  buildNav(); fillKpqTopics();
   renderProfiles();
   renderQA();
   if (chart) renderAll();
@@ -2175,7 +2207,7 @@ function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = C
 function zip(files) {
   const enc = new TextEncoder(), parts = [], central = []; let off = 0;
   for (const f of files) {
-    const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+    const name = enc.encode(f.name), data = f.data || enc.encode(f.text), crc = crc32(data);
     const h = new DataView(new ArrayBuffer(30));
     h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 33, true);
     h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
@@ -2193,7 +2225,7 @@ function zip(files) {
 }
 const xe = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function docxBuilder(rtl) {
-  const body = [];
+  const body = [], media = [];
   const run = (text, o = {}) => `<w:r><w:rPr>${o.b ? '<w:b/><w:bCs/>' : ''}${o.color ? `<w:color w:val="${o.color}"/>` : ''}${o.sz ? `<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>` : ''}${rtl ? '<w:rtl/>' : ''}</w:rPr><w:t xml:space="preserve">${xe(text)}</w:t></w:r>`;
   const runs = (text, o) => String(text).split(/(\*\*.+?\*\*)/g).filter(Boolean).map(s => s.startsWith('**') && s.endsWith('**') ? run(s.slice(2, -2), { ...o, b: true }) : run(s, o)).join('');
   const para = (text, o = {}) => `<w:p><w:pPr>${o.style ? `<w:pStyle w:val="${o.style}"/>` : ''}${o.ind ? `<w:ind w:left="${o.ind}" w:hanging="260"/>` : ''}${o.center ? '<w:jc w:val="center"/>' : ''}${rtl ? '<w:bidi/>' : ''}</w:pPr>${runs(text, o)}</w:p>`;
@@ -2212,11 +2244,18 @@ function docxBuilder(rtl) {
         else body.push(para(l));
       }
     },
-    table: (head, rows, widths) => {
+    table: (head, rows, widths, fills) => {
       const W = widths || head.map(() => Math.floor(9600 / head.length));
       body.push(`<w:tbl>${tblPr}<w:tblGrid>${W.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>` +
         `<w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((x, i) => cell(x, W[i], { b: true, fill: 'FBE3C2', sz: 20 })).join('')}</w:tr>` +
-        rows.map(r => `<w:tr>${r.map((x, i) => cell(x, W[i], { sz: 20 })).join('')}</w:tr>`).join('') + '</w:tbl>', '<w:p/>');
+        rows.map((r, ri) => `<w:tr>${r.map((x, i) => cell(x, W[i], { sz: 20, fill: fills && fills[ri] && fills[ri][i] })).join('')}</w:tr>`).join('') + '</w:tbl>', '<w:p/>');
+    },
+    img: (bytes, wPx, hPx) => {
+      if (!bytes || !bytes.length) return false;
+      const n = media.length + 1, cx = 6035040, cy = Math.round(cx * hPx / wPx);
+      media.push(bytes);
+      body.push(`<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Picture ${n}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="image${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`);
+      return true;
     },
     southChart: (cells, centerLines) => {
       const W = 2400, row = (inner) => `<w:tr><w:trPr><w:trHeight w:val="1250" w:hRule="atLeast"/></w:trPr>${inner}</w:tr>`, c = s => cell(cells[s], W, { center: true, sz: 19, vc: true });
@@ -2228,16 +2267,17 @@ function docxBuilder(rtl) {
     },
     pageBreak: () => body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>'),
     build: () => {
-      const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+      const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
       const font = `<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Nirmala UI" w:cs="Nirmala UI"/>`;
       const sty = (id, name, sz, color, before) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="${before}" w:after="100"/></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="${color}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr></w:style>`;
       const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>${font}<w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="288" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${sty('Title', 'Title', 44, 'C41E3A', 0)}${sty('Heading1', 'heading 1', 32, '6E1423', 320)}${sty('Heading2', 'heading 2', 26, '8A2A1F', 220)}${sty('Heading3', 'heading 3', 23, '6E1423', 160)}</w:styles>`;
       return zip([
-        { name: '[Content_Types].xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>' },
+        { name: '[Content_Types].xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>' },
         { name: '_rels/.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
-        { name: 'word/_rels/document.xml.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+        { name: 'word/_rels/document.xml.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + media.map((_, i) => `<Relationship Id="rIdImg${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image${i + 1}.png"/>`).join('') + '</Relationships>' },
         { name: 'word/document.xml', text: doc },
-        { name: 'word/styles.xml', text: styles }
+        { name: 'word/styles.xml', text: styles },
+        ...media.map((b, i) => ({ name: `word/media/image${i + 1}.png`, data: b }))
       ]);
     }
   };
@@ -2306,7 +2346,9 @@ async function buildDocx() {
   }
   const done = SECTIONS.filter(s => report[s[0]]);
   D.pageBreak();
-  if (done.length) { for (const s of done) D.md(report[s[0]]); } else D.md(ruleReport(lang));
+  await lifeDocx(D, T, nm);
+  if (done.length) { for (const s of done) D.md(report[s[0]]); } else D.md(ruleReport(lang, { noRem: true }));
+  upayDocx(D, T, nm, lang);
   D.p(''); D.p(T('disclaimer'));
   return D.build();
 }
@@ -2314,7 +2356,7 @@ function buildHtml() {
   const c = chart, rtl = report.lang === 'ur';
   const css = `body{font:16px/1.6 "Nirmala UI","Noto Sans",system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1f1412}h1,h2,h3{color:#6e1423}table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #e0c8b5;padding:5px 7px;text-align:left}th{background:#fbe3c2}svg{max-width:420px;display:block;margin:10px auto}:root{--chart-line:#b3192f;--soft:#6b5a55;--ink:#1f1412;--maroon:#6e1423}`;
   const tables = ['#tPlanets', '#tMD', '#tAD', '#tTr'].map(s => `<table>${$(s).innerHTML}</table>`).join('');
-  const repAI = SECTIONS.filter(s => report[s[0]]).map(s => mdToHtml(report[s[0]])).join(''), rep = repAI || mdToHtml(ruleReport(LITE ? ui : (report.lang || $('#iLang').value)));
+  const hl = LITE ? ui : (report.lang || $('#iLang').value), repAI = SECTIONS.filter(s => report[s[0]]).map(s => mdToHtml(report[s[0]])).join(''), rep = lifeHtml() + (repAI || mdToHtml(ruleReport(hl, { noRem: true }))) + upayHtml(hl);
   return `<!DOCTYPE html><html${rtl ? ' dir="rtl"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kundli ${esc(c.input.name || '')}</title><style>${css}</style></head><body><h1>Kundli Report${c.input.name ? ' – ' + esc(c.input.name) : ''}</h1>${$('#facts').outerHTML.replace(/class="facts"/, 'style="display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:8px"')}${$('#d1box').innerHTML}${$('#d9box').innerHTML}${tables}${rep}<p><small>${esc(t('disclaimer'))}</small></p></body></html>`;
 }
 function dlStatus(m) { $('#genStatus').textContent = m; $('#dlStatus2').textContent = m; toast(m); }
@@ -2782,7 +2824,7 @@ function planetState(p) {
   if (p === 'Rahu' || p === 'Ketu') return 'mid';
   return [1, 4, 5, 7, 9, 10].includes(q.house) ? 'strong' : 'mid';
 }
-function ruleReport(lang) {
+function ruleReport(lang, o = {}) {
   const L0 = RT[lang] ? lang : (FB[lang] || (RT[ui] ? ui : FB[ui] || 'en')), R = RT[L0], nm = { ...NAMES.en, ...(NAMES[L0] || {}) }, hm = HM[L0], pm = PM[L0];
   const c = chart, P = c.planets, now = A.dateToJd(new Date()), cd = A.currentDasha(c, now), out = [];
   const f = jd => fmtDate(jd, nm), yr = jd => A.jdToLocal(jd, c.input.tz).y, age = jd => Math.max(0, Math.floor(ageAt(jd)));
@@ -2829,14 +2871,16 @@ function ruleReport(lang) {
   out.push(`### ${R.areasH}`);
   const W = { marriage: [7, ['Venus', ...(c.input.gender === 'female' ? ['Jupiter'] : [])], 18], career: [10, ['Saturn', 'Sun', 'Mercury'], 17], money: [11, ['Jupiter', lordOfH(2)], 17], property: [4, ['Mars'], 20], children: [5, ['Jupiter'], 20], foreign: [12, ['Rahu', lordOfH(9)], 14] };
   for (const k in W) { const w = windows(W[k][0], W[k][1], 15, W[k][2]); out.push('- ' + R.winL(R.areas[k], w.list.slice(0, 3).map(x => `${f(x.start)} – ${f(x.end)}${x.sup ? ' ' + '★'.repeat(x.sup) : ''}`).join('; '))); }
+  if (!o.noRem) {
   out.push(`### ${R.remH}`, R.remIntro);
   const remP = [...new Set([...A.PLANETS.filter(p => ['weak', 'hard'].includes(planetState(p))), ...(cd ? [cd.md.lord, cd.ad.lord] : [])])];
   for (const p of remP) out.push(`- **${nm.planets[p]}:** ${REM[L0][p]}`);
   const l1 = lordOfH(1); out.push(R.gem(`${R.gemN ? R.gemN[l1] : GEM[l1][L0 === 'hi' ? 1 : L0 === 'en' ? 2 : 0]} (${nm.planets[l1]})`));
+  }
   out.push(`### ${R.discH}`, R.disc);
   return out.join('\n');
 }
-function renderPPF() { $('#ppfOut').innerHTML = mdToHtml(ruleReport(ui)); }
+function renderPPF() { $('#ppfOut').innerHTML = mdToHtml(ruleReport(ui, { noRem: true })); renderLife(); renderUpay(); }
 
 // ---------- Past / Present / Future report in Tamil, Telugu, Kannada and Malayalam ----------
 Object.assign(TRAIT, {
@@ -3017,13 +3061,14 @@ const ICON = {
   clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6M12 2.5V5"/>',
   bars: '<path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="8" rx=".6"/><rect x="10.5" y="6" width="3" height="13" rx=".6"/><rect x="15.5" y="9" width="3" height="10" rx=".6"/>',
   sheet: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.5h8M8 11.5h8M8 15.5h5"/>',
+  diya: '<path d="M3.5 13h17c0 3.4-3.8 6-8.5 6s-8.5-2.6-8.5-6z"/><path d="M12 3.5c1.7 2.1 2.5 3.5 2.5 4.8a2.5 2.5 0 0 1-5 0c0-1.3.8-2.7 2.5-4.8z"/>',
   install: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 7v5M9.5 9.5L12 12l2.5-2.5"/>'
 };
 const ico = k => `<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">${ICON[k]}</svg>`;
 const LOGO = '<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#c41e3a"/><rect x="6.5" y="6.5" width="23" height="23" fill="#fff4d6"/><path d="M6.5 6.5l23 23M29.5 6.5l-23 23M18 6.5L29.5 18 18 29.5 6.5 18z" stroke="#c41e3a" stroke-width="1.8" fill="none"/><rect x="6.5" y="6.5" width="23" height="23" stroke="#e79b00" stroke-width="1.6" fill="none"/></svg>';
 const MENU = [
   ['grpKundli', [['s-sheet', 'secSheet', 'sheet'], ['s-charts', 'secCharts', 'chart'], ['s-planets', 'secPlanets', 'planet'], ['s-bala', 'secBala', 'bars'], ['s-vargas', 'secVarga', 'layers'], ['lk', 'secLk', 'book'], ['s-kp', 'secKp', 'target'], ['s-av', 'secAv', 'grid'], ['s-sbc', 'secSbc', 'sbc'], ['s-jaimini', 'secJaimini', 'jaimini'], ['s-avak', 'secAvak', 'card']]],
-  ['grpPredict', [['s-ppf', 'secPpf', 'hourglass'], ['s-dasha', 'secDasha', 'timeline'], ['s-transit', 'secTransit', 'orbit'], ['s-dosh', 'secDosh', 'shield'], ['s-varsha', 'secVarsha', 'calendar'], ['s-prashna', 'secPrashna', 'kpq'], ['s-qa', 'secQa', 'question']]],
+  ['grpPredict', [['s-ppf', 'secPpf', 'hourglass'], ['s-upay', 'secUpay', 'diya'], ['s-dasha', 'secDasha', 'timeline'], ['s-transit', 'secTransit', 'orbit'], ['s-dosh', 'secDosh', 'shield'], ['s-varsha', 'secVarsha', 'calendar'], ['s-prashna', 'secPrashna', 'kpq'], ['s-qa', 'secQa', 'question']]],
   ['grpMore', [['s-milan', 'secMilan', 'rings'], ['s-today', 'secToday', 'sun'], ['s-muhurta', 'secMuhurta', 'clock'], ['s-report', 'secReport', 'doc'], ['s-new', 'secNew', 'users']]]
 ];
 const BOTTOM = [['s-home', 'secHome', 'home'], ['s-charts', 'secChartsShort', 'chart'], ['s-dasha', 'secDasha', 'timeline'], ['s-ppf', 'secPpfShort', 'hourglass'], ['s-new', 'secNew', 'users']];
@@ -3127,6 +3172,10 @@ function renderHomeCard(cd) {
     [t('nowDasha'), cd ? `${nm.planets[cd.md.lord]} / ${nm.planets[cd.ad.lord]} / ${nm.planets[cd.pd.lord]}` : '-'], [t('yoginiNow'), yg ? `${nm.yogini[yg.name]} (${nm.planets[yg.lord]})` : '-'],
     [t('sadeNow'), now >= c.jd ? ss : '-'], [t('manglikShort'), (mg.fromLagna || mg.fromMoon || mg.fromVenus) ? t('yes') : t('no')]];
   $('#facts').innerHTML = facts.map(([k, v]) => `<div class="fact"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
+  const dd = proD || A.proDetails(c), sth = t('sthN');
+  $('#homeGrah').innerHTML = `<table class="mini stack hg"><thead><tr><th>${esc(t('colPlanet'))}</th><th>${esc(t('colSign'))}</th><th class="n">${esc(t('house'))}</th><th>${esc(t('nakshatra'))}</th><th>${esc(t('cVk'))}</th><th>${esc(t('cAs'))}</th><th>${esc(t('cSthiti'))}</th></tr></thead><tbody>` +
+    A.ALL.map(p => { const q = P[p], x = dd.planets[p], vk = p === 'Rahu' || p === 'Ketu' ? t('nodeVk') : q.retro ? t('vakriW') : '–', as = p === 'Sun' || p === 'Rahu' || p === 'Ketu' ? '–' : q.combust ? `${t('asatW')} · ${x.sunDist.toFixed(1)}°` : '–';
+      return `<tr><td data-l="${esc(t('colPlanet'))}"><span class="dot pc-${p}"></span><b>${esc(nm.planets[p])}</b></td><td data-l="${esc(t('colSign'))}">${esc(nm.signs[q.sign])} ${dm(q.deg)}</td><td class="n" data-l="${esc(t('house'))}">${q.house}</td><td data-l="${esc(t('nakshatra'))}">${esc(nm.naks[A.NAKS.indexOf(q.nak)])} ${q.pada}</td><td data-l="${esc(t('cVk'))}">${q.retro && p !== 'Rahu' && p !== 'Ketu' ? `<span class="tag">${esc(vk)}</span>` : esc(vk)}</td><td data-l="${esc(t('cAs'))}">${q.combust ? `<span class="tag tag-as">${esc(as)}</span>` : esc(as)}</td><td data-l="${esc(t('cSthiti'))}">${esc(x.sthiti ? sth[x.sthiti] : '–')}</td></tr>`; }).join('') + '</tbody></table>';
   const name = c.input.name || (inp.isNow ? t('nowName') : t('noName')), bl = birthLine(inp);
   $('#hName').textContent = name;
   $('#hBirth').textContent = bl;
@@ -3220,6 +3269,7 @@ Object.assign(UI.en, { dlAppIntro: 'Install it like a normal program, with its o
   janmH: 'Birth data', latlon: 'Latitude / Longitude', lst: 'Local sidereal time', ishta: 'Ishtakaal (ghati-pal)', dinmaan: 'Dinmaan (ghati-pal)',
   maas: 'Month (Purnimant / Amant)', adhik: 'Adhik', samvat: 'Vikram / Shaka samvat', bhayat: 'Bhayat / Bhabhog (ghati-pal)', nakKaal: 'Birth nakshatra runs', balance: 'Dasha balance at birth',
   paya: 'Paya (from Moon)', payaN: { gold: 'Gold', silver: 'Silver', copper: 'Copper', iron: 'Iron' }, ymd: 'y m d',
+  cVk: 'Retro', cAs: 'Combust', vakriW: 'Retro', asatW: 'Combust', nodeVk: 'always', hgT: 'Planets at a glance', hgNote: 'Retro = vakri (moving backward). Combust = asat (too close to the Sun, so weaker).',
   gsH: 'Graha spasht (full)', cAnsh: 'Degree', cNl: 'Nak. lord', cSub: 'Sub (KP)', cGati: 'Speed / day', cVa: 'R / C', cSthiti: 'Dignity', cAvastha: 'Avastha', cKarak: 'Karaka', cChalit: 'Chalit',
   sthN: { exalted: 'Exalted', debilitated: 'Debilitated', moolatrikona: 'Moolatrikona', own: 'Own sign', 'great-friend': 'Great friend', friend: 'Friend', neutral: 'Neutral', enemy: 'Enemy', 'great-enemy': 'Great enemy' },
   balN: { bala: 'Bala', kumara: 'Kumara', yuva: 'Yuva', vriddha: 'Vriddha', mrita: 'Mrita' }, jagN: { jagrat: 'Jagrat', swapna: 'Swapna', sushupti: 'Sushupti' }, vaR: 'R', vaC: 'C',
@@ -3237,6 +3287,7 @@ Object.assign(UI.hn, { dlAppIntro: 'Aam program ki tarah install karo, Start men
   janmH: 'Janm vivran', latlon: 'Akshansh / Deshantar', lst: 'Sthaniya nakshatra kaal (LST)', ishta: 'Ishtakaal (ghati-pal)', dinmaan: 'Dinmaan (ghati-pal)',
   maas: 'Maas (Purnimant / Amant)', adhik: 'Adhik', samvat: 'Vikram / Shaka samvat', bhayat: 'Bhayat / Bhabhog (ghati-pal)', nakKaal: 'Janm nakshatra ka samay', balance: 'Janm par dasha shesh',
   paya: 'Paya (Chandra se)', payaN: { gold: 'Swarna', silver: 'Rajat', copper: 'Tamra', iron: 'Loha' }, ymd: 'saal mahine din',
+  cVk: 'Vakri', cAs: 'Asat', vakriW: 'Vakri', asatW: 'Asat', nodeVk: 'hamesha', hgT: 'Grah ek nazar mein', hgNote: 'Vakri = ulti chaal wala grah. Asat = Surya ke bahut paas, isliye kamzor.',
   gsH: 'Graha spasht (poora)', cAnsh: 'Ansh', cNl: 'N. swami', cSub: 'Sub (KP)', cGati: 'Gati / din', cVa: 'V / A', cSthiti: 'Sthiti', cAvastha: 'Avastha', cKarak: 'Karak', cChalit: 'Chalit',
   sthN: { exalted: 'Uchcha', debilitated: 'Neech', moolatrikona: 'Moolatrikona', own: 'Swagrihi', 'great-friend': 'Adhi mitra', friend: 'Mitra', neutral: 'Sam', enemy: 'Shatru', 'great-enemy': 'Adhi shatru' },
   balN: { bala: 'Bal', kumara: 'Kumar', yuva: 'Yuva', vriddha: 'Vriddh', mrita: 'Mrit' }, jagN: { jagrat: 'Jagrat', swapna: 'Swapna', sushupti: 'Sushupti' }, vaR: 'V', vaC: 'A',
@@ -3254,6 +3305,7 @@ Object.assign(UI.hi, { dlAppIntro: 'सामान्य प्रोग्र�
   janmH: 'जन्म विवरण', latlon: 'अक्षांश / देशांतर', lst: 'स्थानीय नक्षत्र काल (LST)', ishta: 'इष्टकाल (घटी-पल)', dinmaan: 'दिनमान (घटी-पल)',
   maas: 'मास (पूर्णिमांत / अमांत)', adhik: 'अधिक', samvat: 'विक्रम / शक संवत', bhayat: 'भयात / भभोग (घटी-पल)', nakKaal: 'जन्म नक्षत्र का समय', balance: 'जन्म पर दशा शेष',
   paya: 'पाया (चंद्र से)', payaN: { gold: 'स्वर्ण', silver: 'रजत', copper: 'ताम्र', iron: 'लौह' }, ymd: 'वर्ष माह दिन',
+  cVk: 'वक्री', cAs: 'अस्त', vakriW: 'वक्री', asatW: 'अस्त', nodeVk: 'सदा', hgT: 'ग्रह एक नज़र में', hgNote: 'वक्री = उल्टी चाल वाला ग्रह। अस्त = सूर्य के बहुत पास, इसलिए कमज़ोर।',
   gsH: 'ग्रह स्पष्ट (पूरा)', cAnsh: 'अंश', cNl: 'न. स्वामी', cSub: 'उप (KP)', cGati: 'गति / दिन', cVa: 'व / अ', cSthiti: 'स्थिति', cAvastha: 'अवस्था', cKarak: 'कारक', cChalit: 'चलित',
   sthN: { exalted: 'उच्च', debilitated: 'नीच', moolatrikona: 'मूलत्रिकोण', own: 'स्वगृही', 'great-friend': 'अधिमित्र', friend: 'मित्र', neutral: 'सम', enemy: 'शत्रु', 'great-enemy': 'अधिशत्रु' },
   balN: { bala: 'बाल', kumara: 'कुमार', yuva: 'युवा', vriddha: 'वृद्ध', mrita: 'मृत' }, jagN: { jagrat: 'जाग्रत', swapna: 'स्वप्न', sushupti: 'सुषुप्ति' }, vaR: 'व', vaC: 'अ',
@@ -3281,16 +3333,17 @@ function proRows(nm, lang) {
     const q = P[p], x = d.planets[p], nk = A.NAKS.indexOf(q.nak), va = [];
     if (q.retro && p !== 'Rahu' && p !== 'Ketu') va.push(U('vaR'));
     if (q.combust) va.push(`${U('vaC')} ${x.sunDist.toFixed(1)}°`);
-    rows.push({ k: p, name: nm.planets[p], sign: nm.signs[q.sign], deg: dmsStr(q.deg), nak: `${nm.naks[nk]} ${q.pada}`, nl: nm.planets[q.nakLord], sub: kpData ? nm.planets[kpData.lords[p].sub] : '-', ss: kpData ? nm.planets[kpData.lords[p].subsub] : '-', gati: gati(x.speed), va: va.join(' · '), sthiti: x.sthiti ? sth[x.sthiti] : '', avastha: x.baladi ? `${bal[x.baladi]} · ${jag[x.jagradadi]}` : '', karaka: x.karaka, house: String(q.house), chalit: String(chalitData.houses[p]), d9: nm.signs[q.d9] });
+    const vk = p === 'Rahu' || p === 'Ketu' ? U('nodeVk') : q.retro ? U('vakriW') : '', as = p === 'Sun' || p === 'Rahu' || p === 'Ketu' ? '' : q.combust ? `${U('asatW')} · ${x.sunDist.toFixed(1)}°` : '';
+    rows.push({ k: p, name: nm.planets[p], sign: nm.signs[q.sign], deg: dmsStr(q.deg), nak: `${nm.naks[nk]} ${q.pada}`, nl: nm.planets[q.nakLord], sub: kpData ? nm.planets[kpData.lords[p].sub] : '-', ss: kpData ? nm.planets[kpData.lords[p].subsub] : '-', gati: gati(x.speed), va: va.join(' · '), vk, as, sthiti: x.sthiti ? sth[x.sthiti] : '', avastha: x.baladi ? `${bal[x.baladi]} · ${jag[x.jagradadi]}` : '', karaka: x.karaka, house: String(q.house), chalit: String(chalitData.houses[p]), d9: nm.signs[q.d9] });
   }
   return rows;
 }
-const PCOLS = [['name', 'colPlanet'], ['sign', 'colSign'], ['deg', 'cAnsh'], ['nak', 'colNak'], ['nl', 'cNl'], ['sub', 'cSub'], ['ss', 'subSub'], ['gati', 'cGati'], ['va', 'cVa'], ['sthiti', 'cSthiti'], ['avastha', 'cAvastha'], ['karaka', 'cKarak'], ['house', 'colHouse'], ['chalit', 'cChalit'], ['d9', 'chartD9']];
+const PCOLS = [['name', 'colPlanet'], ['sign', 'colSign'], ['deg', 'cAnsh'], ['nak', 'colNak'], ['nl', 'cNl'], ['sub', 'cSub'], ['ss', 'subSub'], ['gati', 'cGati'], ['vk', 'cVk'], ['as', 'cAs'], ['sthiti', 'cSthiti'], ['avastha', 'cAvastha'], ['karaka', 'cKarak'], ['house', 'colHouse'], ['chalit', 'cChalit'], ['d9', 'chartD9']];
 function proPlanetTable(stack) {
   const nm = N(), rows = proRows(nm, ui), num = new Set(['deg', 'gati', 'house', 'chalit']);
   const lab = k => k === 'chartD9' ? 'D9' : t(k);
   return `<table class="pt${stack ? ' stack' : ''}"><thead><tr>${PCOLS.map(([k, l]) => `<th${num.has(k) ? ' class="n"' : ''}>${esc(lab(l))}</th>`).join('')}</tr></thead><tbody>` +
-    rows.map(r => `<tr>${PCOLS.map(([k, l]) => `<td data-l="${esc(lab(l))}"${num.has(k) ? ' class="n"' : ''}>${k === 'name' ? `<b>${esc(r[k])}</b>` : k === 'va' && r[k] ? `<span class="tag">${esc(r[k])}</span>` : esc(r[k])}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+    rows.map(r => `<tr>${PCOLS.map(([k, l]) => `<td data-l="${esc(lab(l))}"${num.has(k) ? ' class="n"' : ''}>${k === 'name' ? `<b>${esc(r[k])}</b>` : (k === 'vk' || k === 'as') && r[k] ? `<span class="tag${k === 'as' ? ' tag-as' : ''}">${esc(r[k])}</span>` : esc(r[k])}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
 }
 
 function sheetHTML() {
@@ -3352,7 +3405,7 @@ function sheetDocx(D, T, nm, lang) {
   D.table([U('ishta'), U('dinmaan'), U('bhayat'), U('lst')], [[gp(d.ishta), gp(d.dinmaan), `${gp(d.bhayat)} / ${gp(d.bhabhog)}`, hms(d.lst)]]);
   D.table([U('maas'), U('samvat'), U('balance'), U('paya')], [[`${d.adhik ? 'Adhik ' : ''}${hm[d.purnimanta]} / ${hm[d.amanta]}`, `${d.vikram} / ${d.shaka}`, `${nm.planets[bal.lord]} ${bal.y}y ${bal.m}m ${bal.d}d`, U('payaN')[d.paya]]]);
   const rows = proRows(nm, ['en', 'hn', 'hi'].includes(lang) ? lang : 'en');
-  D.table([U('colPlanet'), U('cAnsh'), U('cSub'), U('cGati'), U('cVa'), U('cSthiti'), U('cAvastha'), U('cKarak'), U('cChalit')], rows.map(r => [r.name, `${r.sign} ${r.deg}`, r.sub, r.gati, r.va, r.sthiti, r.avastha, r.karaka, r.chalit]), [1200, 1700, 850, 1100, 900, 1200, 1350, 650, 650]);
+  D.table([U('colPlanet'), U('cAnsh'), U('cSub'), U('cGati'), U('cVk') + ' / ' + U('cAs'), U('cSthiti'), U('cAvastha'), U('cKarak'), U('cChalit')], rows.map(r => [r.name, `${r.sign} ${r.deg}`, r.sub, r.gati, r.va, r.sthiti, r.avastha, r.karaka, r.chalit]), [1200, 1700, 850, 1100, 900, 1200, 1350, 650, 650]);
   D.p(U('gsLegend'));
   const ab = U('mtA');
   D.h(U('maitriH'), 2);
@@ -3398,9 +3451,9 @@ function initSheet() {
 }
 
 // ---------- charts: north / south / east drawing, planet colours, degrees, hover info and drishti lines ----------
-Object.assign(UI.en, {
+Object.assign(UI.en, { flagR: 'R', flagC: 'C',
   chartTransit: 'Transit chart (now, from your lagna)', degToggle: 'Degrees in chart', subSub: 'Sub-sub', aspectsOn: 'Aspects houses', aspectedBy: 'Aspected by', inTransit: 'In transit now',
-  houseL: 'House', planetsIn: 'Planets', fromMoonL: 'from Moon', tipHint: 'Point at (or tap) a planet or a house in any chart: its details show up and red lines mark the houses it aspects.',
+  houseL: 'House', planetsIn: 'Planets', fromMoonL: 'from Moon', tipHint: 'Point at (or tap) a planet or a house in any chart: its details show up and red lines mark the houses it aspects. R = retrograde (vakri), C = combust (asat).',
   secBala: 'Shadbala, planet strength', balaTitle: 'Planet strength (Shadbala)', balaNote: 'Six-fold strength by the BPHS / B.V. Raman method, in virupas (60 virupas = 1 rupa). The bar shows strength against the minimum each planet needs (line = 1.0). Different software use slightly different conventions, so totals can differ a little.',
   bRatio: 'Strength ÷ minimum', bRupas: 'Rupas', bReq: 'Minimum needed', bRank: 'Rank', bStrong: 'Strong', bWeak: 'Below minimum',
   bRows: { uchcha: 'Uchcha (exaltation)', sapta: 'Saptavargaja', oja: 'Oja-yugma', kendradi: 'Kendradi', drekkana: 'Drekkana', sthana: 'Sthana bala (total)', dig: 'Dig bala', natho: 'Nathonnatha', paksha: 'Paksha', tribhaga: 'Tribhaga', abda: 'Abda (year)', masa: 'Masa (month)', vara: 'Vara (day)', hora: 'Hora', ayana: 'Ayana', kala: 'Kala bala (total)', chesta: 'Chesta bala', naisargika: 'Naisargika bala', drik: 'Drik bala', total: 'Total (virupas)', ishta: 'Ishta phala', kashta: 'Kashta phala' },
@@ -3409,9 +3462,9 @@ Object.assign(UI.en, {
   chogTitle: 'Choghadiya', horaTitle: 'Hora', dayL: 'Day', nightL: 'Night', chogN: { Udveg: 'Udveg', Char: 'Char', Labh: 'Labh', Amrit: 'Amrit', Kaal: 'Kaal', Shubh: 'Shubh', Rog: 'Rog' },
   sdOf: 'Sookshma dasha', yearLordL: 'Year / month / day / hora lords'
 });
-Object.assign(UI.hn, {
+Object.assign(UI.hn, { flagR: 'V', flagC: 'A',
   chartTransit: 'Gochar kundli (abhi, aapke lagna se)', degToggle: 'Chart mein ansh', subSub: 'Sub-sub', aspectsOn: 'Drishti bhav', aspectedBy: 'Is par drishti', inTransit: 'Abhi gochar mein',
-  houseL: 'Bhav', planetsIn: 'Grah', fromMoonL: 'Chandra se', tipHint: 'Kisi bhi chart mein grah ya bhav par pointer rakho (ya tap karo): uski poori jaankari aayegi aur laal lines dikhayengi ki wo kin bhavon ko dekh raha hai.',
+  houseL: 'Bhav', planetsIn: 'Grah', fromMoonL: 'Chandra se', tipHint: 'Kisi bhi chart mein grah ya bhav par pointer rakho (ya tap karo): uski poori jaankari aayegi aur laal lines dikhayengi ki wo kin bhavon ko dekh raha hai. V = vakri, A = asat.',
   secBala: 'Shadbala, grah bal', balaTitle: 'Grah bal (Shadbala)', balaNote: 'BPHS / B.V. Raman ki vidhi se chhah tarah ka bal, virupa mein (60 virupa = 1 roopa). Bar dikhata hai ki grah ka bal uski zaroori nyuntam seema se kitna hai (line = 1.0). Alag software ki vidhi mein thoda farak hota hai, isliye total thoda alag aa sakta hai.',
   bRatio: 'Bal ÷ nyuntam', bRupas: 'Roopa', bReq: 'Nyuntam zaroori', bRank: 'Kram', bStrong: 'Balwan', bWeak: 'Nyuntam se kam',
   bRows: { uchcha: 'Uchcha bal', sapta: 'Saptavargaja', oja: 'Oja-yugma', kendradi: 'Kendradi', drekkana: 'Drekkana', sthana: 'Sthana bal (kul)', dig: 'Dig bal', natho: 'Nathonnatha', paksha: 'Paksha', tribhaga: 'Tribhaga', abda: 'Abda (varsh)', masa: 'Maas', vara: 'Vaar', hora: 'Hora', ayana: 'Ayana', kala: 'Kaal bal (kul)', chesta: 'Cheshta bal', naisargika: 'Naisargik bal', drik: 'Drik bal', total: 'Kul (virupa)', ishta: 'Isht phal', kashta: 'Kasht phal' },
@@ -3420,9 +3473,9 @@ Object.assign(UI.hn, {
   chogTitle: 'Choghadiya', horaTitle: 'Hora', dayL: 'Din', nightL: 'Raat', chogN: { Udveg: 'Udveg', Char: 'Char', Labh: 'Labh', Amrit: 'Amrit', Kaal: 'Kaal', Shubh: 'Shubh', Rog: 'Rog' },
   sdOf: 'Sookshma dasha', yearLordL: 'Varsh / maas / vaar / hora swami'
 });
-Object.assign(UI.hi, {
+Object.assign(UI.hi, { flagR: 'व', flagC: 'अ',
   chartTransit: 'गोचर कुंडली (अभी, आपके लग्न से)', degToggle: 'चार्ट में अंश', subSub: 'उप-उप', aspectsOn: 'दृष्टि भाव', aspectedBy: 'इस पर दृष्टि', inTransit: 'अभी गोचर में',
-  houseL: 'भाव', planetsIn: 'ग्रह', fromMoonL: 'चंद्र से', tipHint: 'किसी भी चार्ट में ग्रह या भाव पर पॉइंटर रखें (या टैप करें): उसकी पूरी जानकारी आएगी और लाल रेखाएँ दिखाएँगी कि वह किन भावों को देख रहा है।',
+  houseL: 'भाव', planetsIn: 'ग्रह', fromMoonL: 'चंद्र से', tipHint: 'किसी भी चार्ट में ग्रह या भाव पर पॉइंटर रखें (या टैप करें): उसकी पूरी जानकारी आएगी और लाल रेखाएँ दिखाएँगी कि वह किन भावों को देख रहा है। व = वक्री, अ = अस्त।',
   secBala: 'षड्बल, ग्रह बल', balaTitle: 'ग्रह बल (षड्बल)', balaNote: 'BPHS / बी.वी. रमन की विधि से छह प्रकार का बल, विरूपा में (60 विरूपा = 1 रूपा)। बार दिखाता है कि ग्रह का बल उसकी आवश्यक न्यूनतम सीमा से कितना है (रेखा = 1.0)। अलग सॉफ़्टवेयर की विधि में थोड़ा अंतर होता है, इसलिए कुल थोड़ा अलग आ सकता है।',
   bRatio: 'बल ÷ न्यूनतम', bRupas: 'रूपा', bReq: 'न्यूनतम आवश्यक', bRank: 'क्रम', bStrong: 'बलवान', bWeak: 'न्यूनतम से कम',
   bRows: { uchcha: 'उच्च बल', sapta: 'सप्तवर्गज', oja: 'ओज-युग्म', kendradi: 'केंद्रादि', drekkana: 'द्रेष्काण', sthana: 'स्थान बल (कुल)', dig: 'दिग् बल', natho: 'नतोन्नत', paksha: 'पक्ष', tribhaga: 'त्रिभाग', abda: 'अब्द (वर्ष)', masa: 'मास', vara: 'वार', hora: 'होरा', ayana: 'अयन', kala: 'काल बल (कुल)', chesta: 'चेष्टा बल', naisargika: 'नैसर्गिक बल', drik: 'दृक् बल', total: 'कुल (विरूपा)', ishta: 'इष्ट फल', kashta: 'कष्ट फल' },
@@ -3435,8 +3488,9 @@ Object.assign(UI.hi, {
 let chartDeg = true, balaData = null, prastaraSel = 'Sun';
 const ASPECT_OFFS = { Sun: [7], Moon: [7], Mercury: [7], Venus: [7], Mars: [4, 7, 8], Jupiter: [5, 7, 9], Saturn: [3, 7, 10], Rahu: [5, 7, 9], Ketu: [5, 7, 9] };
 const NPOLY = { 1: '200,0 300,100 200,200 100,100', 2: '0,0 200,0 100,100', 3: '0,0 100,100 0,200', 4: '0,200 100,100 200,200 100,300', 5: '0,200 100,300 0,400', 6: '0,400 100,300 200,400', 7: '200,400 100,300 200,200 300,300', 8: '200,400 300,300 400,400', 9: '400,400 300,300 400,200', 10: '400,200 300,300 200,200 300,100', 11: '400,200 300,100 400,0', 12: '400,0 300,100 200,0' };
-const CHART_CSS = '.ln{stroke:var(--chart-line);stroke-width:2;fill:none;pointer-events:none}.sn{font:600 14px Mukta,sans-serif;fill:var(--soft);pointer-events:none}.sn.lg{fill:var(--red);font-weight:700}.sn.mu{fill:var(--maroon);font-weight:700;font-size:12.5px}.pl{font:700 16.5px Mukta,sans-serif;fill:var(--ink);pointer-events:none}.pl.sm{font-size:13.5px}.pc{pointer-events:auto;cursor:pointer}.dg{font-weight:600;font-size:.86em;fill:var(--soft)}.tt{font:600 15px Mukta,sans-serif;fill:var(--maroon);pointer-events:none}.lgm{font:700 12.5px Mukta,sans-serif;fill:var(--red);pointer-events:none}.hz{fill:transparent;cursor:pointer}.hz.on{fill:color-mix(in srgb,var(--gold) 22%,transparent)}.al{stroke:#e11d2e;stroke-width:2.4;stroke-linecap:round;opacity:.85}.ad{fill:#e11d2e}.al.in{stroke-dasharray:6 5}';
-const pLabel = (p, retro, deg) => `<tspan data-p="${p}" class="pc pc-${p}">${esc(N().short[p])}${retro && p !== 'Rahu' && p !== 'Ketu' ? '*' : ''}${deg != null ? `<tspan class="dg"> ${dm(deg)}</tspan>` : ''}</tspan>`;
+const CHART_CSS = '.ln{stroke:var(--chart-line);stroke-width:2;fill:none;pointer-events:none}.sn{font:600 14px Mukta,sans-serif;fill:var(--soft);pointer-events:none}.sn.lg{fill:var(--red);font-weight:700}.sn.mu{fill:var(--maroon);font-weight:700;font-size:12.5px}.pl{font:700 16.5px Mukta,sans-serif;fill:var(--ink);pointer-events:none}.pl.sm{font-size:13.5px}.pc{pointer-events:auto;cursor:pointer}.dg{font-weight:600;font-size:.86em;fill:var(--soft)}.fl{font-size:.62em;font-weight:800;fill:#c81e3a}.fl.fc{fill:#b45309}.tt{font:600 15px Mukta,sans-serif;fill:var(--maroon);pointer-events:none}.lgm{font:700 12.5px Mukta,sans-serif;fill:var(--red);pointer-events:none}.hz{fill:transparent;cursor:pointer}.hz.on{fill:color-mix(in srgb,var(--gold) 22%,transparent)}.al{stroke:#e11d2e;stroke-width:2.4;stroke-linecap:round;opacity:.85}.ad{fill:#e11d2e}.al.in{stroke-dasharray:6 5}';
+let flagCombust = false;
+const pLabel = (p, retro, deg) => `<tspan data-p="${p}" class="pc pc-${p}">${esc(N().short[p])}${retro && p !== 'Rahu' && p !== 'Ketu' ? `<tspan class="fl" baseline-shift="super">${esc(t('flagR'))}</tspan>` : ''}${flagCombust && chart && chart.planets[p] && chart.planets[p].combust ? `<tspan class="fl fc" baseline-shift="super">${esc(t('flagC'))}</tspan>` : ''}${deg != null ? `<tspan class="dg"> ${dm(deg)}</tspan>` : ''}</tspan>`;
 const svgOpen = (style, lagnaSign, o, h, placements) => `<svg viewBox="-6 -6 412 ${h}" role="img" aria-label="${esc(o.title || 'Kundli')}" data-style="${style}" data-lagna="${lagnaSign}" data-ctx="${esc(o.ctx || '')}" data-pl="${placements.map(([p, s]) => p + ':' + s).join(',')}"><style>${CHART_CSS}</style>`;
 function rowsOf(items, per) { const rows = []; for (let i = 0; i < items.length; i += per) rows.push(items.slice(i, i + per)); return rows; }
 
@@ -3500,7 +3554,8 @@ function eastChart(lagnaSign, placements, title, o = {}) {
   const u = EU.toFixed(2), u2 = (2 * EU).toFixed(2);
   return svgOpen('east', lagnaSign, o, 412, placements) + `${fill}${hz}<rect class="ln" x="0" y="0" width="400" height="400"/><path class="ln" d="M${u} 0V400M${u2} 0V400M0 ${u}H400M0 ${u2}H400M0 0L${u} ${u}M400 0L${u2} ${u}M0 400L${u} ${u2}M400 400L${u2} ${u2}"/>${txt}${title ? `<text x="200" y="206" text-anchor="middle" class="tt">${esc(title)}</text>` : ''}<g class="asp"></g></svg>`;
 }
-function drawChart(lagnaSign, placements, title, o) { return chartStyle === 'south' ? southChart(lagnaSign, placements, title, o) : chartStyle === 'east' ? eastChart(lagnaSign, placements, title, o) : northChart(lagnaSign, placements, title, o); }
+function drawChart(lagnaSign, placements, title, o) {
+  flagCombust = !!(o && !['transit', 'varsha', 'kpq'].includes(o.ctx)); return chartStyle === 'south' ? southChart(lagnaSign, placements, title, o) : chartStyle === 'east' ? eastChart(lagnaSign, placements, title, o) : northChart(lagnaSign, placements, title, o); }
 const natalDegs = () => Object.fromEntries(A.ALL.map(p => [p, chart.planets[p].deg]));
 const transitDegs = () => Object.fromEntries(A.ALL.map(p => [p, tr.current[p].deg]));
 
@@ -3592,7 +3647,9 @@ function placeTip(svg, ev) {
 function hideTip() { $('#ctip').hidden = true; clearLines(); tipPinned = false; }
 function initChartx() {
   const tip = document.createElement('div'); tip.id = 'ctip'; tip.className = 'ctip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
-  const pick = e => { const el = e.target && e.target.closest ? e.target.closest('.chartbox svg [data-p], .chartbox svg [data-s]') : null; if (!el) return null; const cx = el.closest('svg').dataset.ctx; return cx === 'kpq' ? null : el; };
+  // a planet label wins over its house: a click near the label (not only on the letters) picks the planet
+  const nearPlanet = (svg, e) => { let best = null, bd = 1e9; for (const el of svg.querySelectorAll('[data-p]')) { const r = el.getBoundingClientRect(), pad = 9; if (e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad) { const dd = Math.abs(e.clientX - (r.left + r.right) / 2) + Math.abs(e.clientY - (r.top + r.bottom) / 2); if (dd < bd) { bd = dd; best = el; } } } return best; };
+  const pick = e => { let el = e.target && e.target.closest ? e.target.closest('.chartbox svg [data-p], .chartbox svg [data-s]') : null; if (!el) return null; const svg = el.closest('svg'), cx = svg.dataset.ctx; if (cx === 'kpq') return null; if (!el.dataset.p && e.clientX != null) { const np = nearPlanet(svg, e); if (np) el = np; } return el; };
   document.addEventListener('pointerover', e => { if (e.pointerType === 'touch' || tipPinned) return; const t0 = pick(e); if (t0) showTip(t0, e); });
   document.addEventListener('pointerout', e => { if (tipPinned) return; const t0 = pick(e); if (!t0) return; const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.chartbox svg [data-p], .chartbox svg [data-s]') : null; if (!to) tipTimer = setTimeout(hideTip, 120); });
   document.addEventListener('click', e => {
@@ -3803,7 +3860,7 @@ function runPrashna() {
     Array.from({ length: 12 }, (_, i) => i + 1).map(h => { const s = r.houseSig[h]; return `<tr><td class="n">${h}</td>${['a', 'b', 'c', 'd'].map(k => `<td>${s[k].map(p => esc(nm.short[p])).join(' ') || '–'}</td>`).join('')}</tr>`; }).join('') + '</tbody></table>';
   const RP = t('rpN'), rp = `<table class="kv"><tbody>${Object.keys(RP).map(k => `<tr><th scope="row">${esc(RP[k])}</th><td>${P(r.ruling[k])}</td></tr>`).join('')}</tbody></table>`;
   const lag = A.sgn(r.cusps[1]), chartSvg = drawChart(lag, A.ALL.map(p => [p, A.sgn(r.sid[p]), false]), `${t('secPrashna')} · ${n}`, { ctx: 'kpq' });
-  $('#kpqOut').innerHTML = `<p class="status">${esc(t('kpqAsc'))}: ${cs(r.cusps[1])} · ${esc(t('starLord'))} ${P(r.seg.star)} · ${esc(t('subLord'))} ${P(r.seg.sub)}</p>
+  $('#kpqOut').innerHTML = kpqEasy(r, $('#kpqTopic').value || 'general', n) + `<p class="status">${esc(t('kpqAsc'))}: ${cs(r.cusps[1])} · ${esc(t('starLord'))} ${P(r.seg.star)} · ${esc(t('subLord'))} ${P(r.seg.sub)}</p>
     <div class="grid2"><div class="chartbox">${chartSvg}</div><div class="card flat"><h3 style="margin-top:2px">${esc(t('kpqRuling'))}</h3>${rp}</div></div>
     <div class="grid2" style="margin-top:12px"><div class="card flat"><h3 style="margin-top:2px">${esc(t('kpCusps'))}</h3><div class="scroll">${cuspT}</div></div><div class="card flat"><h3 style="margin-top:2px">${esc(t('kpHouseSig'))}</h3><div class="scroll">${hsT}</div><p class="small muted">${esc(t('kpLevels'))}</p></div></div>
     <div class="card flat" style="margin-top:12px"><div class="scroll">${plT}</div></div>`;
@@ -3870,7 +3927,7 @@ function renderTools() {
   if (!$('#mhPlace').value || $('#mhPlace').dataset.auto === '1') { $('#mhPlace').value = chart.input.place || ''; $('#mhPlace').dataset.auto = '1'; }
   if (!$('#kpqPlace').value || $('#kpqPlace').dataset.auto === '1') { $('#kpqPlace').value = chart.input.place || ''; $('#kpqPlace').dataset.auto = '1'; }
   if (!$('#kpqWhen').value) { const d = new Date(); $('#kpqWhen').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-  renderMuhurtaForm(); renderSbc();
+  renderMuhurtaForm(); renderSbc(); fillKpqTopics();
 }
 function initTools() {
   $('#mhWork').addEventListener('change', () => { mhWorkSel = $('#mhWork').value; applyPreset(mhWorkSel); renderMuhurtaForm(); });
@@ -3886,10 +3943,55 @@ function initTools() {
   $('#mhPlace').addEventListener('input', () => { $('#mhPlace').dataset.auto = '0'; });
   $('#kpqPlace').addEventListener('input', () => { $('#kpqPlace').dataset.auto = '0'; });
   $('#bKpq').addEventListener('click', runPrashna);
+  $('#kpqTopic').addEventListener('change', () => { if ($('#kpqOut').innerHTML.trim()) runPrashna(); });
   $('#kpqNowBtn').addEventListener('click', () => { const d = new Date(); $('#kpqWhen').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; });
   $('#sbcShowSeg').addEventListener('click', e => { const b = e.target.closest('[data-sbc]'); if (!b) return; sbcShow = b.dataset.sbc; renderSbc(); });
   $('#sbcPick').addEventListener('change', () => { sbcPick = $('#sbcPick').value; renderSbc(); });
 }
+// ---------- KP prashna: a plain-language answer for the chosen topic ----------
+Object.assign(UI.en, {
+  kqTopicL: 'Question about', kqEasy: 'Simple answer', kqTopics: { general: 'General wish', marriage: 'Marriage', job: 'Job', business: 'Business', money: 'Money and gains', loan: 'Getting a loan', exam: 'Exam', children: 'Children', property: 'House, land or vehicle', foreign: 'Foreign travel', love: 'Love', health: 'Recovery in health', court: 'Court case', lost: 'Lost item' },
+  kqVer: { yes: 'Yes, it looks likely.', mixed: 'Possible, but with delay or hurdles.', no: 'Difficult for now.' },
+  kqL1: (n, asc, st, sb) => `Number ${n} gives the ascendant ${asc} (star lord ${st}, sub lord ${sb}).`,
+  kqL2: (h, tp, csl) => `The main house for this question is house ${h} (${tp}). Its sub lord is ${csl}; in KP the sub lord of the main house decides.`,
+  kqL3: (csl, hs) => `${csl} is linked to houses ${hs} (through its star lord and its own position).`,
+  kqL4: (g, hit) => `Houses that say yes (${g}): found ${hit}.`, kqL5: (n, hit) => `Houses that block (${n}): found ${hit}.`, kqNone: 'none',
+  kqRp: list => `Ruling planets that support it: ${list}. Things often move on their weekdays, or when the Moon passes their nakshatras.`, kqRpNone: 'None of the ruling planets supports it strongly right now. If the situation changes, ask again later.',
+  kqSimple: 'This is the simple KP rule. For a final judgement an experienced KP astrologer also checks the ruling planets, dasha and transits.'
+});
+Object.assign(UI.hn, {
+  kqTopicL: 'Sawal kis baare mein', kqEasy: 'Seedha jawab', kqTopics: { general: 'Aam ichchha', marriage: 'Shaadi', job: 'Naukri', business: 'Business', money: 'Paisa aur laabh', loan: 'Loan milna', exam: 'Exam', children: 'Santaan', property: 'Ghar, zameen ya gaadi', foreign: 'Videsh yatra', love: 'Prem', health: 'Sehat mein sudhaar', court: 'Court case', lost: 'Khoyi cheez' },
+  kqVer: { yes: 'Haan, kaam banne ki achhi sambhavna hai.', mixed: 'Ho sakta hai, par deri ya rukavat ke saath.', no: 'Abhi mushkil lagta hai.' },
+  kqL1: (n, asc, st, sb) => `Ank ${n} se lagna ${asc} bana (nakshatra swami ${st}, sub lord ${sb}).`,
+  kqL2: (h, tp, csl) => `Is sawal ka mukhya bhav ${h} hai (${tp}). Iska sub lord ${csl} hai; KP mein mukhya bhav ka sub lord hi faisla karta hai.`,
+  kqL3: (csl, hs) => `${csl} in bhavon se juda hai: ${hs} (apne nakshatra swami aur apni jagah se).`,
+  kqL4: (g, hit) => `Haan kehne wale bhav (${g}): mile ${hit}.`, kqL5: (n, hit) => `Rukavat wale bhav (${n}): mile ${hit}.`, kqNone: 'koi nahi',
+  kqRp: list => `Saath dene wale ruling grah: ${list}. Kaam aksar inke din, ya jab Chandra inke nakshatra se guzre, tab aage badhta hai.`, kqRpNone: 'Abhi koi ruling grah zor se saath nahi de raha. Halaat badlein to baad mein phir poochein.',
+  kqSimple: 'Ye KP ka saral niyam hai. Pakke faisle ke liye anubhavi KP jyotishacharya ruling grah, dasha aur gochar bhi dekhte hain.'
+});
+Object.assign(UI.hi, {
+  kqTopicL: 'प्रश्न किस बारे में', kqEasy: 'सीधा उत्तर', kqTopics: { general: 'सामान्य इच्छा', marriage: 'विवाह', job: 'नौकरी', business: 'व्यापार', money: 'धन और लाभ', loan: 'ऋण (लोन) मिलना', exam: 'परीक्षा', children: 'संतान', property: 'घर, ज़मीन या वाहन', foreign: 'विदेश यात्रा', love: 'प्रेम', health: 'स्वास्थ्य में सुधार', court: 'कोर्ट केस', lost: 'खोई वस्तु' },
+  kqVer: { yes: 'हाँ, काम बनने की अच्छी संभावना है।', mixed: 'हो सकता है, पर देरी या रुकावट के साथ।', no: 'अभी कठिन लगता है।' },
+  kqL1: (n, asc, st, sb) => `अंक ${n} से लग्न ${asc} बना (नक्षत्र स्वामी ${st}, उप-स्वामी ${sb})।`,
+  kqL2: (h, tp, csl) => `इस प्रश्न का मुख्य भाव ${h} है (${tp})। इसका उप-स्वामी ${csl} है; केपी में मुख्य भाव का उप-स्वामी ही निर्णय करता है।`,
+  kqL3: (csl, hs) => `${csl} इन भावों से जुड़ा है: ${hs} (अपने नक्षत्र स्वामी और अपनी स्थिति से)।`,
+  kqL4: (g, hit) => `हाँ कहने वाले भाव (${g}): मिले ${hit}।`, kqL5: (n, hit) => `रुकावट वाले भाव (${n}): मिले ${hit}।`, kqNone: 'कोई नहीं',
+  kqRp: list => `साथ देने वाले शासक ग्रह: ${list}। काम अक्सर इनके दिन, या जब चंद्रमा इनके नक्षत्र से गुज़रे, तब आगे बढ़ता है।`, kqRpNone: 'अभी कोई शासक ग्रह ज़ोर से साथ नहीं दे रहा। हालात बदलें तो बाद में फिर पूछें।',
+  kqSimple: 'यह केपी का सरल नियम है। पक्के निर्णय के लिए अनुभवी केपी ज्योतिषाचार्य शासक ग्रह, दशा और गोचर भी देखते हैं।'
+});
+// topic: [main cusp, houses that say yes, houses that block]
+const KPQ_T = { general: [11, [1, 11], [5, 12]], marriage: [7, [2, 7, 11], [1, 6, 10]], job: [10, [2, 6, 10, 11], [5, 9, 12]], business: [10, [2, 7, 10, 11], [5, 8, 12]], money: [11, [2, 6, 11], [5, 8, 12]], loan: [6, [2, 6, 11], [5, 8, 12]], exam: [11, [4, 9, 11], [3, 8, 12]], children: [5, [2, 5, 11], [1, 4, 10]], property: [4, [4, 11, 12], [3, 10]], foreign: [12, [3, 9, 12], [2, 4, 11]], love: [5, [5, 7, 11], [4, 6, 10]], health: [1, [1, 5, 11], [6, 8, 12]], court: [6, [1, 6, 11], [5, 7, 12]], lost: [11, [2, 6, 11], [5, 8, 12]] };
+const KPQ_DAY = { Sun: 0, Moon: 1, Mars: 2, Mercury: 3, Jupiter: 4, Venus: 5, Saturn: 6, Rahu: 6, Ketu: 2 };
+function kpqEasy(r, topic, n) {
+  const [h, good, neg] = KPQ_T[topic] || KPQ_T.general, nm = N(), P = p => nm.planets[p], csl = r.cuspLords[h].sub, sig = r.sig[csl];
+  const gHit = good.filter(x => sig.includes(x)), nHit = neg.filter(x => sig.includes(x));
+  const v = !gHit.length ? 'no' : nHit.length ? 'mixed' : 'yes';
+  const rp = [...new Set(Object.entries(r.ruling).filter(([k]) => k !== 'realAsc').map(([, p]) => p))].filter(p => r.sig[p] && r.sig[p].some(x => good.includes(x)) && !r.sig[p].some(x => neg.includes(x)));
+  const asc = `${nm.signs[A.sgn(r.cusps[1])]} ${dmsStr(r.cusps[1] % 30)}`, tp = t('kqTopics')[topic] || '';
+  const lines = [t('kqL1')(n, asc, P(r.seg.star), P(r.seg.sub)), t('kqL2')(h, tp, P(csl)), t('kqL3')(P(csl), sig.join(', ')), t('kqL4')(good.join(', '), gHit.join(', ') || t('kqNone')), t('kqL5')(neg.join(', '), nHit.join(', ') || t('kqNone')), rp.length ? t('kqRp')(rp.map(p => `${P(p)} (${nm.week[KPQ_DAY[p]]})`).join(', ')) : t('kqRpNone')];
+  return `<div class="card kqeasy kq-${v}"><h3 style="margin-top:2px">${esc(t('kqEasy'))}${tp ? ' · ' + esc(tp) : ''}</h3><p class="kqv">${esc(t('kqVer')[v])}</p><ul>${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small muted">${esc(t('kqSimple'))}</p></div>`;
+}
+function fillKpqTopics() { const s = $('#kpqTopic'); if (!s) return; const v = s.value || 'general', T = t('kqTopics'); s.innerHTML = Object.keys(KPQ_T).map(k => `<option value="${k}">${esc(T[k])}</option>`).join(''); s.value = v; }
 
 // ---------- advanced: Jaimini (karakas, arudha, karakamsha, rashi drishti, chara dasha), special lagnas, dosh vichar,
 // Ashtottari dasha, South Indian 10 porutham, Tara chakra, Lo Shu grid ----------
@@ -4432,6 +4534,354 @@ function varshaDocx(D, T, nm, f) {
   D.p(T('vNote'));
 }
 
+// ---------- life graph: every Antardasha marked as a good, mixed or hard phase ----------
+Object.assign(UI.en, { lgT: 'Life graph: good and hard phases', lgNote: 'Each bar is one sub-period (Antardasha). Green = good phase, amber = mixed, red = struggle. Taller bars are stronger. Grey strips show Sade Sati. It is worked out from how strong the period lords are in this chart, so read it as a tendency.', lgGood: 'Good phase', lgMixed: 'Mixed', lgHard: 'Struggle', lgToday: 'Today', lgAge: 'Age', lgSade: 'Sade Sati', lgListT: 'Phase by phase', lgBest: 'Best phases ahead', lgCare: 'Phases to go carefully', lgNone: 'none in the coming years', lgSt: { strong: 'strong', mid: 'average', weak: 'weak (debilitated or combust)', hard: 'in a hard house' }, lgRel: 'placed 6/8/12 from each other', lgSs: 'Sade Sati at the same time', lgNowL: 'Right now', lgWhyL: 'Why' });
+Object.assign(UI.hn, { lgT: 'Jeevan ka graph: achha aur sangharsh wala samay', lgNote: 'Har bar ek antardasha hai. Hara = achha samay, peela = mila-jula, laal = sangharsh. Lamba bar matlab zyada asar. Grey patti Sade Sati dikhati hai. Ye dasha swamiyon ki kundli mein taakat se nikala gaya hai, isliye ise rujhaan ki tarah padho.', lgGood: 'Achha samay', lgMixed: 'Mila-jula', lgHard: 'Sangharsh', lgToday: 'Aaj', lgAge: 'Umar', lgSade: 'Sade Sati', lgListT: 'Samay-dar-samay', lgBest: 'Aage ke achhe samay', lgCare: 'Aage sambhal kar chalne ka samay', lgNone: 'agle saalon mein nahi', lgSt: { strong: 'mazboot', mid: 'theek-thaak', weak: 'kamzor (neech ya asat)', hard: 'kathin bhav mein' }, lgRel: 'ek-doosre se 6/8/12 par', lgSs: 'saath mein Sade Sati', lgNowL: 'Abhi', lgWhyL: 'Kyun' });
+Object.assign(UI.hi, { lgT: 'जीवन का ग्राफ़: अच्छा और संघर्ष का समय', lgNote: 'हर पट्टी एक अंतर्दशा है। हरा = अच्छा समय, पीला = मिला-जुला, लाल = संघर्ष। लंबी पट्टी मतलब ज़्यादा असर। धूसर पट्टी साढ़ेसाती दिखाती है। यह दशा स्वामियों की कुंडली में शक्ति से निकाला गया है, इसलिए इसे रुझान की तरह पढ़ें।', lgGood: 'अच्छा समय', lgMixed: 'मिला-जुला', lgHard: 'संघर्ष', lgToday: 'आज', lgAge: 'उम्र', lgSade: 'साढ़ेसाती', lgListT: 'समय-दर-समय', lgBest: 'आगे के अच्छे समय', lgCare: 'आगे संभलकर चलने का समय', lgNone: 'अगले सालों में नहीं', lgSt: { strong: 'मज़बूत', mid: 'सामान्य', weak: 'कमज़ोर (नीच या अस्त)', hard: 'कठिन भाव में' }, lgRel: 'एक-दूसरे से 6/8/12 पर', lgSs: 'साथ में साढ़ेसाती', lgNowL: 'अभी', lgWhyL: 'क्यों' });
+
+const LG_SC = { strong: 2, mid: 0.5, weak: -1, hard: -1.5 };
+const LG_COL = { good: '#2e8b3d', mixed: '#d68910', hard: '#c0392b' };
+function lifeData(c) {
+  const out = [], ss = c.saturn.cycles;
+  c.vimshottari.periods.forEach((md, mi) => { for (const ad of md.ads) {
+    if (ad.end <= c.jd || ageAt(ad.start) >= 100) continue;
+    const s = Math.max(ad.start, c.jd), e = ad.end, h = (c.planets[ad.lord].sign - c.planets[md.lord].sign + 12) % 12 + 1;
+    let sc = 0.6 * LG_SC[planetState(md.lord)] + 0.4 * LG_SC[planetState(ad.lord)] + ([6, 8, 12].includes(h) ? -0.6 : [1, 4, 5, 7, 9, 10, 11].includes(h) ? 0.3 : 0);
+    const ov = ss.reduce((a, x) => a + Math.max(0, Math.min(e, x.end) - Math.max(s, x.start)), 0) / (e - s || 1);
+    sc -= 0.7 * ov;
+    sc = Math.max(-2.4, Math.min(2.4, sc));
+    out.push({ mi, md: md.lord, ad: ad.lord, start: s, end: e, sc, ov, rel: h, cls: sc >= 0.8 ? 'good' : sc <= -0.3 ? 'hard' : 'mixed' });
+  } });
+  return out;
+}
+// one SVG for the page and (with literal colours) for the Word/HTML file
+function lifeSvg(T, nm, forFile) {
+  const c = chart, data = lifeData(c); if (!data.length) return '';
+  const W = 960, H = 330, L = 44, R = 14, top = 40, bot = 64, ph = H - top - bot, y0 = top + ph / 2;
+  const maxAge = Math.min(100, Math.ceil(ageAt(data[data.length - 1].end) / 10) * 10), X = jd => L + Math.max(0, Math.min(1, ageAt(jd) / maxAge)) * (W - L - R), Y = v => y0 - v / 2.6 * (ph / 2);
+  const ink = forFile ? '#2a1a14' : 'currentColor', soft = forFile ? '#7a6a60' : 'currentColor', grid = forFile ? '#e8ddd0' : 'rgba(127,127,127,.25)';
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Mukta, 'Noto Sans', 'Nirmala UI', Arial, sans-serif" role="img" aria-label="${esc(T('lgT'))}">`;
+  if (forFile) s += `<rect width="${W}" height="${H}" fill="#fffaf3"/>`;
+  // Mahadasha bands
+  let alt = 0;
+  for (const md of c.vimshottari.periods) {
+    if (md.end <= c.jd || ageAt(md.start) >= maxAge) continue;
+    const a = X(Math.max(md.start, c.jd)), b = X(md.end);
+    if (b - a < 1) continue;
+    s += `<rect x="${a.toFixed(1)}" y="${top}" width="${(b - a).toFixed(1)}" height="${ph}" fill="${alt++ % 2 ? (forFile ? '#f6efe6' : 'rgba(127,127,127,.07)') : 'none'}"/>`;
+    if (b - a > 26) s += `<text x="${((a + b) / 2).toFixed(1)}" y="${top - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${ink}">${esc(nm.short[md.lord])}</text>`;
+  }
+  s += `<line x1="${L}" x2="${W - R}" y1="${y0}" y2="${y0}" stroke="${grid}" stroke-width="1.5"/>`;
+  for (const d of data) {
+    const a = X(d.start), b = X(d.end), y = Y(d.sc), hgt = Math.max(2, Math.abs(y - y0));
+    s += `<rect x="${(a + 0.4).toFixed(1)}" y="${(d.sc >= 0 ? y0 - hgt : y0).toFixed(1)}" width="${Math.max(0.8, b - a - 0.8).toFixed(1)}" height="${hgt.toFixed(1)}" fill="${LG_COL[d.cls]}" fill-opacity=".88"><title>${esc(`${nm.planets[d.md]} / ${nm.planets[d.ad]} · ${fmtDate(d.start, nm)} – ${fmtDate(d.end, nm)} · ${T(d.cls === 'good' ? 'lgGood' : d.cls === 'hard' ? 'lgHard' : 'lgMixed')}`)}</title></rect>`;
+  }
+  // Sade Sati strips
+  for (const x of c.saturn.cycles) {
+    if (x.end <= c.jd || ageAt(x.start) >= maxAge) continue;
+    const a = X(Math.max(x.start, c.jd)), b = X(x.end);
+    s += `<rect x="${a.toFixed(1)}" y="${top + ph + 4}" width="${Math.max(1, b - a).toFixed(1)}" height="7" rx="2" fill="#8a8580"><title>${esc(T('lgSade'))}</title></rect>`;
+  }
+  // axis: age and year
+  for (let a = 0; a <= maxAge; a += 10) {
+    const x = L + a / maxAge * (W - L - R), jd = c.jd + a * A.YR, y = A.jdToLocal(jd, c.input.tz).y;
+    s += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top}" y2="${top + ph}" stroke="${grid}"/><text x="${x.toFixed(1)}" y="${top + ph + 26}" text-anchor="middle" font-size="12" fill="${ink}">${a}</text><text x="${x.toFixed(1)}" y="${top + ph + 41}" text-anchor="middle" font-size="11" fill="${soft}">${y}</text>`;
+  }
+  s += `<text x="4" y="${top + ph + 26}" font-size="11" fill="${soft}">${esc(T('lgAge'))}</text>`;
+  const now = A.dateToJd(new Date());
+  if (now > c.jd && ageAt(now) < maxAge) { const x = X(now); s += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top - 2}" y2="${top + ph + 12}" stroke="#6e1423" stroke-width="2" stroke-dasharray="5 4"/><text x="${(x + 4).toFixed(1)}" y="${top + 12}" font-size="12" font-weight="700" fill="#6e1423">${esc(T('lgToday'))}</text>`; }
+  // legend
+  const lg = [['good', T('lgGood')], ['mixed', T('lgMixed')], ['hard', T('lgHard')]];
+  let lx = W - R - 330;
+  for (const [k, lab] of lg) { s += `<rect x="${lx}" y="${H - 14}" width="12" height="12" rx="2" fill="${LG_COL[k]}"/><text x="${lx + 16}" y="${H - 4}" font-size="12" fill="${ink}">${esc(lab)}</text>`; lx += 104; }
+  s += `<rect x="${L}" y="${H - 12}" width="22" height="7" rx="2" fill="#8a8580"/><text x="${L + 27}" y="${H - 4}" font-size="12" fill="${ink}">${esc(T('lgSade'))}</text>`;
+  return s + '</svg>';
+}
+function lifeSummary(T, nm) {
+  const c = chart, now = A.dateToJd(new Date()), d = lifeData(c).filter(x => x.end > now && x.start < now + 30 * A.YR && x.end - x.start > 60);
+  const rng = x => `${nm.planets[x.md]}/${nm.planets[x.ad]} (${fmtDate(x.start, nm)} – ${fmtDate(x.end, nm)})`;
+  const good = d.filter(x => x.cls === 'good').slice(0, 6), hard = d.filter(x => x.cls === 'hard').slice(0, 6);
+  return { good: good.map(rng), hard: hard.map(rng) };
+}
+function lgWhy(d, T, nm) {
+  const st = T('lgSt'), parts = [`${nm.planets[d.md]} ${st[planetState(d.md)]}`];
+  if (d.ad !== d.md) parts.push(`${nm.planets[d.ad]} ${st[planetState(d.ad)]}`);
+  if ([6, 8, 12].includes(d.rel) && d.ad !== d.md) parts.push(T('lgRel'));
+  if (d.ov > 0.3) parts.push(T('lgSs'));
+  return parts.join('; ');
+}
+const lgLab = (T, k) => T(k === 'good' ? 'lgGood' : k === 'hard' ? 'lgHard' : 'lgMixed');
+function lifeTableHtml(T, nm) {
+  const now = A.dateToJd(new Date()), rows = lifeData(chart).filter(x => x.end > now && x.start < now + 30 * A.YR);
+  return `<table class="mini lgt"><thead><tr><th>${esc(T('lord'))}</th><th>${esc(T('from'))}</th><th>${esc(T('to'))}</th><th></th><th>${esc(T('lgWhyL'))}</th></tr></thead><tbody>` + rows.map(d => `<tr class="${now >= d.start && now < d.end ? 'now' : ''}"><td><b>${esc(nm.planets[d.md])}</b> / ${esc(nm.planets[d.ad])}</td><td class="n">${esc(fmtDate(Math.max(d.start, now), nm))}</td><td class="n">${esc(fmtDate(d.end, nm))}</td><td><span class="lgc lg-${d.cls}">${esc(lgLab(T, d.cls))}</span></td><td class="small">${esc(lgWhy(d, T, nm))}</td></tr>`).join('') + '</tbody></table>';
+}
+function renderLife() {
+  if (!chart || !$('#lifeBox')) return;
+  const nm = N(), T = k => t(k), sm = lifeSummary(T, nm);
+  const now = A.dateToJd(new Date()), cur = lifeData(chart).find(d => now >= d.start && now < d.end);
+  $('#lifeBox').innerHTML = (cur ? `<p class="lgnow"><b>${esc(t('lgNowL'))}:</b> ${esc(nm.planets[cur.md])} / ${esc(nm.planets[cur.ad])} (${esc(fmtDate(cur.start, nm))} – ${esc(fmtDate(cur.end, nm))}) <span class="lgc lg-${cur.cls}">${esc(lgLab(T, cur.cls))}</span><br><span class="small muted">${esc(t('lgWhyL'))}: ${esc(lgWhy(cur, T, nm))}</span></p>` : '') + `<div class="lifesvg">${lifeSvg(T, nm, false)}</div><div class="grid2" style="margin-top:10px"><div class="lgsum lg-good"><b>${esc(t('lgBest'))}</b><p class="small">${esc(sm.good.join(' · ') || t('lgNone'))}</p></div><div class="lgsum lg-hard"><b>${esc(t('lgCare'))}</b><p class="small">${esc(sm.hard.join(' · ') || t('lgNone'))}</p></div></div><details class="lgdet" open><summary>${esc(t('lgListT'))}</summary><div class="scroll">${lifeTableHtml(T, nm)}</div></details>`;
+}
+// PNG of the graph for the Word file
+function svgToPng(svg, w, h, scale = 2) {
+  return new Promise(res => {
+    try {
+      const img = new Image();
+      img.onload = () => { try { const cv = document.createElement('canvas'); cv.width = w * scale; cv.height = h * scale; const g = cv.getContext('2d'); g.scale(scale, scale); g.drawImage(img, 0, 0, w, h); cv.toBlob(b => { if (!b) return res(null); b.arrayBuffer().then(ab => res(new Uint8Array(ab))).catch(() => res(null)); }, 'image/png'); } catch (e) { res(null); } };
+      img.onerror = () => res(null);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      setTimeout(() => res(null), 6000);
+    } catch (e) { res(null); }
+  });
+}
+const LG_FILL = { good: 'CDEBD0', mixed: 'FBE7C0', hard: 'F5C6C0' };
+async function lifeDocx(D, T, nm) {
+  if (!chart) return;
+  const now = A.dateToJd(new Date()), sm = lifeSummary(T, nm);
+  D.h(T('lgT'), 1);
+  let ok = false;
+  try { const png = await svgToPng(lifeSvg(T, nm, true), 960, 330); ok = D.img(png, 960, 330); } catch (e) { ok = false; }
+  D.p(T('lgNote'));
+  D.p(`**${T('lgBest')}:** ${sm.good.join('; ') || T('lgNone')}`);
+  D.p(`**${T('lgCare')}:** ${sm.hard.join('; ') || T('lgNone')}`);
+  const rows = lifeData(chart).filter(x => x.end > now && x.start < now + 30 * A.YR), cur = rows.find(d => now >= d.start && now < d.end);
+  if (cur) D.p(`**${T('lgNowL')}:** ${nm.planets[cur.md]} / ${nm.planets[cur.ad]} (${fmtDate(cur.start, nm)} – ${fmtDate(cur.end, nm)}) – ${lgLab(T, cur.cls)}. ${T('lgWhyL')}: ${lgWhy(cur, T, nm)}`);
+  D.h(T('lgListT'), 2);
+  D.table([T('lord'), T('from'), T('to'), '', T('lgWhyL')], rows.map(x => [`${nm.planets[x.md]} / ${nm.planets[x.ad]}`, fmtDate(Math.max(x.start, now), nm), fmtDate(x.end, nm), lgLab(T, x.cls), lgWhy(x, T, nm)]), [2200, 1650, 1650, 1400, 2700], rows.map(x => [null, null, null, LG_FILL[x.cls], null]));
+  return ok;
+}
+function lifeHtml() {
+  if (!chart) return '';
+  const nm = N(), T = k => t(k), sm = lifeSummary(T, nm);
+  return `<h2>${esc(t('lgT'))}</h2><div style="max-width:100%;overflow:auto">${lifeSvg(T, nm, true).replace('<svg ', '<svg style="max-width:100%;height:auto" ')}</div><p>${esc(t('lgNote'))}</p><p><b>${esc(t('lgBest'))}:</b> ${esc(sm.good.join('; ') || t('lgNone'))}</p><p><b>${esc(t('lgCare'))}:</b> ${esc(sm.hard.join('; ') || t('lgNone'))}</p>`;
+}
+
+// ---------- Upay (remedies): planet by planet, from classical texts and tradition, with a pick-and-keep list ----------
+Object.assign(UI.en, {
+  secUpay: 'Remedies (Upay)', upT: 'Remedies (Upay) for this kundli', upNote: 'Planets that need care in this chart are picked for you (you can add others). Each remedy has a tag: Easy, Some effort, or Needs a learned acharya. Tick the ones you will do: they go into "My list" and into the Word report.',
+  upFor: 'Remedies for', upAll: 'All remedies', upEasy: 'Only easy ones', upMine: 'My list', upMineNone: 'Nothing ticked yet. Tick a remedy below to add it here.', upMineNote: 'This list is saved for this kundli and goes into the Word report.',
+  upRules: 'How to do remedies (please read once)', upWhy: 'Why', upNoNeed: 'No planet is badly placed. Remedies for the current dasha lords are shown.',
+  gEasy: 'Easy daily remedies', gMantra: 'Mantra', gDaan: 'Charity (daan)', gVrat: 'Fast (vrat)', gPath: 'Prayer and reading (path)', gLk: 'Lal Kitab tradition', gShastra: 'Classical graha shanti', gRatna: 'Gem, sub-gem and rudraksha',
+  dE: 'Easy', dM: 'Some effort', dB: 'With an acharya', dC: 'Caution',
+  rDeb: 'debilitated', rComb: 'combust (too close to the Sun)', rHard: n => `in house ${n}, a hard house`, rMd: 'its Mahadasha is running', rAd: 'its Antardasha is running', rSade: 'Sade Sati / Dhaiya is running', rMang: 'Manglik dosh', rKs: 'Kaal Sarp yog', rPitra: 'Pitra dosh', rGrahan: 'Grahan yog', rGc: 'Guru-Chandal yog', rAng: 'Angarak yog', rShr: 'Shrapit yog', rVish: 'Vish yog', rKem: 'Kemadruma yog',
+  gemOkT: 'A friendly planet for this lagna: the gem can be worn. Fix weight, metal and day with a knowledgeable person and try it for 3 days first.', gemAskT: 'Mixed planet for this lagna: ask an experienced jyotishacharya before wearing its gem.', gemNoT: 'Rules hard houses for this lagna: do not wear its gem. Use mantra, daan and the other remedies instead.',
+  upLkNote: 'Lal Kitab remedies change with the house a planet is in; check with someone who knows Lal Kitab before starting.', upJapa: n => `Full anushthan: ${n.toLocaleString('en-IN')} japa of the beej mantra over 40 days or more, ending with a small havan.`, upBeej: 'Beej mantra, 108 times (one mala) daily for 40 days:', upNaam: 'Short mantra, one mala (108) daily:', upSh: 'Navagraha Stotra (Vyasa) verse, 1 or 3 times every morning:', upDaanW: 'Day and time', upHavan: (s, d) => `Graha shanti havan with ${s} wood (samidha). Dakshina in the texts: ${d}; today people give its value as they can.`, upRud: 'Rudraksha', upUpr: 'Sub-gem (uparatna)', upGem: 'Gem (ratna)', upMmj: 'For hard periods and health worries (the BPHS dasha chapters often prescribe this): Mahamrityunjaya mantra, one mala daily.',
+  upR: ['Pick 1 or 2 remedies and do them regularly; doing many at once does not help more.', 'Start on the planet\'s weekday, if possible in the bright half of the month (Shukla paksha), and continue for 40 or 43 days.', 'Give daan from your own earnings to someone who needs it; do not use the donated thing yourself.', 'Do remedies with faith and good conduct, not out of fear. Good karma is the biggest remedy.', 'Never wear a gem without checking; never stop medicine or treatment because of a remedy.'],
+  upSrc: 'Sources: Brihat Parashara Hora Shastra (graha shanti and dasha chapters), Yajnavalkya Smriti (graha shanti section: samidha and dakshina), Navagraha Stotra of Vyasa, the Lal Kitab tradition, and common practice. The Manusmriti does not give planet-wise remedies, and remedies sold under the name of the Bhrigu Samhita cannot be checked against a real text, so none are quoted from them.',
+  upChosen: 'Remedies you chose', upPdfNote: 'Tick boxes on the Remedies screen to make your own list.', upGoAll: 'See all remedies and pick yours'
+});
+Object.assign(UI.hn, {
+  secUpay: 'Upay (Remedies)', upT: 'Is kundli ke liye upay', upNote: 'Jin grahon ko dhyaan chahiye wo apne aap chune gaye hain (aap aur grah bhi jod sakte ho). Har upay par tag hai: Aasaan, Thodi mehnat, ya Acharya ke saath. Jo upay karna hai us par tick karo: wo "Meri list" mein aur Word report mein aa jayega.',
+  upFor: 'Kis grah ke upay', upAll: 'Saare upay', upEasy: 'Sirf aasaan', upMine: 'Meri list', upMineNone: 'Abhi kuch tick nahi kiya. Neeche kisi upay par tick karo, wo yahan aa jayega.', upMineNote: 'Ye list is kundli ke liye save rehti hai aur Word report mein bhi aati hai.',
+  upRules: 'Upay kaise karein (ek baar zaroor padhein)', upWhy: 'Kyun', upNoNeed: 'Koi grah bahut kharab jagah nahi hai. Abhi ki dasha ke swamiyon ke upay dikhaye hain.',
+  gEasy: 'Aasaan roz ke upay', gMantra: 'Mantra', gDaan: 'Daan', gVrat: 'Vrat', gPath: 'Path aur puja', gLk: 'Lal Kitab parampara', gShastra: 'Shastriya graha shanti', gRatna: 'Ratna, uparatna aur rudraksha',
+  dE: 'Aasaan', dM: 'Thodi mehnat', dB: 'Acharya ke saath', dC: 'Saavdhani',
+  rDeb: 'neech rashi mein', rComb: 'asat (Surya ke bahut paas)', rHard: n => `${n}vein bhav mein (kathin bhav)`, rMd: 'iski Mahadasha chal rahi hai', rAd: 'iski Antardasha chal rahi hai', rSade: 'Sade Sati / Dhaiya chal rahi hai', rMang: 'Manglik dosh', rKs: 'Kaal Sarp yog', rPitra: 'Pitra dosh', rGrahan: 'Grahan yog', rGc: 'Guru-Chandal yog', rAng: 'Angarak yog', rShr: 'Shrapit yog', rVish: 'Vish yog', rKem: 'Kemadruma yog',
+  gemOkT: 'Is lagna ke liye shubh grah: ratna pehna ja sakta hai. Vazan, dhaatu aur din kisi jaankar se tay karo, aur pehle 3 din trial karo.', gemAskT: 'Is lagna ke liye mila-jula grah: ratna se pehle kisi anubhavi jyotishacharya se zaroor poocho.', gemNoT: 'Is lagna mein kathin bhavon ka swami: iska ratna mat pehno. Mantra, daan aur baaki upay karo.',
+  upLkNote: 'Lal Kitab ke upay grah ke bhav ke hisaab se badalte hain; shuru karne se pehle Lal Kitab jaanne wale se mila lo.', upJapa: n => `Poora anushthan: beej mantra ka ${n.toLocaleString('en-IN')} jaap, 40 din ya usse zyada mein, ant mein chhota havan.`, upBeej: 'Beej mantra, roz 108 baar (ek mala), 40 din:', upNaam: 'Chhota mantra, roz ek mala (108):', upSh: 'Navagraha Stotra (Vyas krit) ka shlok, roz subah 1 ya 3 baar:', upDaanW: 'Din aur samay', upHavan: (s, d) => `Graha shanti havan, samidha (lakdi): ${s}. Shastra mein dakshina: ${d}; aaj kal log iske badle shraddha anusaar dakshina dete hain.`, upRud: 'Rudraksha', upUpr: 'Uparatna', upGem: 'Ratna', upMmj: 'Kathin samay aur sehat ki chinta mein (BPHS ke dasha adhyayon mein baar-baar bataya upay): Mahamrityunjaya mantra, roz ek mala.',
+  upR: ['1 ya 2 upay chuno aur niyam se karo; ek saath bahut saare upay karne se zyada fayda nahi hota.', 'Grah ke din se shuru karo, ho sake to Shukla paksha mein, aur 40 ya 43 din lagataar karo.', 'Daan apni kamai se, zarooratmand ko do; daan ki cheez khud istemaal mat karo.', 'Upay shraddha aur achhe aacharan ke saath karo, darr se nahi. Achha karm sabse bada upay hai.', 'Bina jaanch ke ratna mat pehno; kisi upay ki wajah se dawai ya ilaaj kabhi band mat karo.'],
+  upSrc: 'Strot: Brihat Parashar Hora Shastra (graha shanti aur dasha adhyay), Yajnavalkya Smriti (graha shanti prakaran: samidha aur dakshina), Vyas krit Navagraha Stotra, Lal Kitab parampara, aur prachalit lok-parampara. Manusmriti mein grah ke hisaab se upay nahi diye gaye, aur Bhrigu Samhita ke naam se milne wale upay kisi asli granth se jaanche nahi ja sakte, isliye unke naam se kuch nahi likha gaya.',
+  upChosen: 'Aapke chune hue upay', upPdfNote: 'Apni list banane ke liye Upay screen par tick karo.', upGoAll: 'Saare upay dekho aur apne chuno'
+});
+Object.assign(UI.hi, {
+  secUpay: 'उपाय (Remedies)', upT: 'इस कुंडली के लिए उपाय', upNote: 'जिन ग्रहों को ध्यान चाहिए वे अपने आप चुने गए हैं (आप और ग्रह भी जोड़ सकते हैं)। हर उपाय पर टैग है: आसान, थोड़ी मेहनत, या आचार्य के साथ। जो उपाय करना है उस पर टिक करें: वह "मेरी सूची" में और Word रिपोर्ट में आ जाएगा।',
+  upFor: 'किस ग्रह के उपाय', upAll: 'सारे उपाय', upEasy: 'सिर्फ़ आसान', upMine: 'मेरी सूची', upMineNone: 'अभी कुछ टिक नहीं किया। नीचे किसी उपाय पर टिक करें, वह यहाँ आ जाएगा।', upMineNote: 'यह सूची इस कुंडली के लिए सेव रहती है और Word रिपोर्ट में भी आती है।',
+  upRules: 'उपाय कैसे करें (एक बार ज़रूर पढ़ें)', upWhy: 'क्यों', upNoNeed: 'कोई ग्रह बहुत ख़राब जगह नहीं है। अभी की दशा के स्वामियों के उपाय दिखाए गए हैं।',
+  gEasy: 'आसान रोज़ के उपाय', gMantra: 'मंत्र', gDaan: 'दान', gVrat: 'व्रत', gPath: 'पाठ और पूजा', gLk: 'लाल किताब परंपरा', gShastra: 'शास्त्रीय ग्रह शांति', gRatna: 'रत्न, उपरत्न और रुद्राक्ष',
+  dE: 'आसान', dM: 'थोड़ी मेहनत', dB: 'आचार्य के साथ', dC: 'सावधानी',
+  rDeb: 'नीच राशि में', rComb: 'अस्त (सूर्य के बहुत पास)', rHard: n => `${n}वें भाव में (कठिन भाव)`, rMd: 'इसकी महादशा चल रही है', rAd: 'इसकी अंतर्दशा चल रही है', rSade: 'साढ़ेसाती / ढैया चल रही है', rMang: 'मांगलिक दोष', rKs: 'कालसर्प योग', rPitra: 'पितृ दोष', rGrahan: 'ग्रहण योग', rGc: 'गुरु-चांडाल योग', rAng: 'अंगारक योग', rShr: 'श्रापित योग', rVish: 'विष योग', rKem: 'केमद्रुम योग',
+  gemOkT: 'इस लग्न के लिए शुभ ग्रह: रत्न पहना जा सकता है। वज़न, धातु और दिन किसी जानकार से तय करें, और पहले 3 दिन परखें।', gemAskT: 'इस लग्न के लिए मिला-जुला ग्रह: रत्न से पहले किसी अनुभवी ज्योतिषाचार्य से ज़रूर पूछें।', gemNoT: 'इस लग्न में कठिन भावों का स्वामी: इसका रत्न न पहनें। मंत्र, दान और बाकी उपाय करें।',
+  upLkNote: 'लाल किताब के उपाय ग्रह के भाव के अनुसार बदलते हैं; शुरू करने से पहले लाल किताब जानने वाले से मिला लें।', upJapa: n => `पूरा अनुष्ठान: बीज मंत्र का ${n.toLocaleString('en-IN')} जप, 40 दिन या उससे अधिक में, अंत में छोटा हवन।`, upBeej: 'बीज मंत्र, रोज़ 108 बार (एक माला), 40 दिन:', upNaam: 'छोटा मंत्र, रोज़ एक माला (108):', upSh: 'नवग्रह स्तोत्र (व्यास कृत) का श्लोक, रोज़ सुबह 1 या 3 बार:', upDaanW: 'दिन और समय', upHavan: (s, d) => `ग्रह शांति हवन, समिधा (लकड़ी): ${s}। शास्त्र में दक्षिणा: ${d}; आजकल लोग इसके बदले श्रद्धा अनुसार दक्षिणा देते हैं।`, upRud: 'रुद्राक्ष', upUpr: 'उपरत्न', upGem: 'रत्न', upMmj: 'कठिन समय और स्वास्थ्य की चिंता में (बृहत् पाराशर होरा शास्त्र के दशा अध्यायों में बार-बार बताया उपाय): महामृत्युंजय मंत्र, रोज़ एक माला।',
+  upR: ['1 या 2 उपाय चुनें और नियम से करें; एक साथ बहुत सारे उपाय करने से ज़्यादा लाभ नहीं होता।', 'ग्रह के दिन से शुरू करें, हो सके तो शुक्ल पक्ष में, और 40 या 43 दिन लगातार करें।', 'दान अपनी कमाई से, ज़रूरतमंद को दें; दान की वस्तु ख़ुद इस्तेमाल न करें।', 'उपाय श्रद्धा और अच्छे आचरण के साथ करें, डर से नहीं। अच्छा कर्म सबसे बड़ा उपाय है।', 'बिना जाँच के रत्न न पहनें; किसी उपाय की वजह से दवा या इलाज कभी बंद न करें।'],
+  upSrc: 'स्रोत: बृहत् पाराशर होरा शास्त्र (ग्रह शांति और दशा अध्याय), याज्ञवल्क्य स्मृति (ग्रह शांति प्रकरण: समिधा और दक्षिणा), व्यास कृत नवग्रह स्तोत्र, लाल किताब परंपरा, और प्रचलित लोक-परंपरा। मनुस्मृति में ग्रह के अनुसार उपाय नहीं दिए गए, और भृगु संहिता के नाम से मिलने वाले उपाय किसी असली ग्रंथ से जाँचे नहीं जा सकते, इसलिए उनके नाम से कुछ नहीं लिखा गया।',
+  upChosen: 'आपके चुने हुए उपाय', upPdfNote: 'अपनी सूची बनाने के लिए उपाय स्क्रीन पर टिक करें।', upGoAll: 'सारे उपाय देखें और अपने चुनें'
+});
+
+// Sanskrit parts are the same in every language; roman is shown for Hinglish and English readers
+const UPS = {
+  Sun: { naam: ['ॐ सूर्याय नमः', 'Om Suryaya Namah'], beej: ['ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः', 'Om Hraam Hreem Hraum Sah Suryaya Namah'], japa: 7000, rud: '1 / 12', sh: ['जपाकुसुमसंकाशं काश्यपेयं महाद्युतिम्। तमोऽरिं सर्वपापघ्नं प्रणतोऽस्मि दिवाकरम्॥', 'Japa-kusuma-sankasham Kashyapeyam mahadyutim, tamorim sarva-papaghnam pranatosmi Divakaram.'] },
+  Moon: { naam: ['ॐ सोमाय नमः', 'Om Somaya Namah'], beej: ['ॐ श्रां श्रीं श्रौं सः चन्द्रमसे नमः', 'Om Shraam Shreem Shraum Sah Chandramase Namah'], japa: 11000, rud: '2', sh: ['दधिशंखतुषाराभं क्षीरोदार्णवसंभवम्। नमामि शशिनं सोमं शम्भोर्मुकुटभूषणम्॥', 'Dadhi-shankha-tusharabham kshirodarnava-sambhavam, namami shashinam Somam Shambhor-mukuta-bhushanam.'] },
+  Mars: { naam: ['ॐ अं अंगारकाय नमः', 'Om Am Angarakaya Namah'], beej: ['ॐ क्रां क्रीं क्रौं सः भौमाय नमः', 'Om Kraam Kreem Kraum Sah Bhaumaya Namah'], japa: 10000, rud: '3', sh: ['धरणीगर्भसंभूतं विद्युत्कान्तिसमप्रभम्। कुमारं शक्तिहस्तं तं मंगलं प्रणमाम्यहम्॥', 'Dharani-garbha-sambhutam vidyut-kanti-samaprabham, kumaram shakti-hastam tam Mangalam pranamamyaham.'] },
+  Mercury: { naam: ['ॐ बुं बुधाय नमः', 'Om Bum Budhaya Namah'], beej: ['ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः', 'Om Braam Breem Braum Sah Budhaya Namah'], japa: 9000, rud: '4', sh: ['प्रियंगुकलिकाश्यामं रूपेणाप्रतिमं बुधम्। सौम्यं सौम्यगुणोपेतं तं बुधं प्रणमाम्यहम्॥', 'Priyangu-kalika-shyamam rupena-pratimam Budham, saumyam saumya-gunopetam tam Budham pranamamyaham.'] },
+  Jupiter: { naam: ['ॐ बृं बृहस्पतये नमः', 'Om Brim Brihaspataye Namah'], beej: ['ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः', 'Om Graam Greem Graum Sah Gurave Namah'], japa: 19000, rud: '5', sh: ['देवानां च ऋषीणां च गुरुं काञ्चनसन्निभम्। बुद्धिभूतं त्रिलोकेशं तं नमामि बृहस्पतिम्॥', 'Devanam cha rishinam cha gurum kanchana-sannibham, buddhi-bhutam trilokesham tam namami Brihaspatim.'] },
+  Venus: { naam: ['ॐ शुं शुक्राय नमः', 'Om Shum Shukraya Namah'], beej: ['ॐ द्रां द्रीं द्रौं सः शुक्राय नमः', 'Om Draam Dreem Draum Sah Shukraya Namah'], japa: 16000, rud: '6', sh: ['हिमकुन्दमृणालाभं दैत्यानां परमं गुरुम्। सर्वशास्त्रप्रवक्तारं भार्गवं प्रणमाम्यहम्॥', 'Hima-kunda-mrinalabham daityanam paramam gurum, sarva-shastra-pravaktaram Bhargavam pranamamyaham.'] },
+  Saturn: { naam: ['ॐ शं शनैश्चराय नमः', 'Om Sham Shanaischaraya Namah'], beej: ['ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः', 'Om Praam Preem Praum Sah Shanaischaraya Namah'], japa: 23000, rud: '7', sh: ['नीलांजनसमाभासं रविपुत्रं यमाग्रजम्। छायामार्तण्डसंभूतं तं नमामि शनैश्चरम्॥', 'Nilanjana-samabhasam Ravi-putram Yamagrajam, Chhaya-Martanda-sambhutam tam namami Shanaishcharam.'] },
+  Rahu: { naam: ['ॐ रां राहवे नमः', 'Om Raam Rahave Namah'], beej: ['ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः', 'Om Bhraam Bhreem Bhraum Sah Rahave Namah'], japa: 18000, rud: '8', sh: ['अर्धकायं महावीर्यं चन्द्रादित्यविमर्दनम्। सिंहिकागर्भसंभूतं तं राहुं प्रणमाम्यहम्॥', 'Ardha-kayam maha-viryam Chandraditya-vimardanam, Simhika-garbha-sambhutam tam Rahum pranamamyaham.'] },
+  Ketu: { naam: ['ॐ कें केतवे नमः', 'Om Kem Ketave Namah'], beej: ['ॐ स्रां स्रीं स्रौं सः केतवे नमः', 'Om Sraam Sreem Sraum Sah Ketave Namah'], japa: 17000, rud: '9', sh: ['पलाशपुष्पसंकाशं तारकाग्रहमस्तकम्। रौद्रं रौद्रात्मकं घोरं तं केतुं प्रणमाम्यहम्॥', 'Palasha-pushpa-sankasham taraka-graha-mastakam, raudram raudratmakam ghoram tam Ketum pranamamyaham.'] }
+};
+const UP_MMJ = ['ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥', 'Om Tryambakam yajamahe sugandhim pushti-vardhanam, urvarukam iva bandhanan mrityor mukshiya mamritat.'];
+
+// per language: e = easy daily, daan = [items, when], vrat, path, lk = Lal Kitab, sam = samidha, dak = dakshina, upr = sub-gem
+const UP = {
+  hn: {
+    Sun: { e: ['Roz suryoday ke samay taambe ke lote se Surya ko jal do (jal mein thoda gud ya laal phool).', 'Pita, boss aur sarkari logon ka samman karo; unse behas mat karo.', 'Subah jaldi utho aur thodi der dhoop mein baitho.'], daan: ['Gehu, gud, taamba, laal ya kesariya kapda', 'Ravivar subah'], vrat: 'Ravivar ka vrat (ek samay, bina namak ka bhojan).', path: ['Aditya Hridaya Stotra (Valmiki Ramayan), Ravivar ya roz.', 'Surya ke 12 naam ke saath Surya Namaskar (apni sehat ke hisaab se).'], lk: ['Ravivar ko behte paani mein gud bahao.', 'Bandar ko gud-chana khilao.', 'Koi zaroori kaam shuru karne se pehle thoda meetha khaakar paani piyo.'], sam: 'Aak (Arka / madar)', dak: 'gaay', upr: 'Garnet (Raktmani)' },
+    Moon: { e: ['Maa ya maa jaisi buzurg stri ke pair chhookar aashirwad lo.', 'Raat ko samay par so jao; man shaant rakhne ke liye 10 minute dhyan.', 'Paani khoob piyo; chaandi ke gilaas mein paani peena shubh maana jaata hai.'], daan: ['Chawal, doodh, mishri, safed kapda, chaandi', 'Somvar shaam'], vrat: 'Somvar ka vrat, ya Purnima ka vrat.', path: ['Shiv ji ko jal ya doodh chadhao aur "Om Namah Shivaya" jaapo.', 'Somvar ko Shiv Chalisa ya Gauri puja.'], lk: ['Maa se chaandi ya chawal lekar apne paas rakho.', 'Doodh, paani ya chawal ka daan karo.', 'Chaandi ke bartan mein paani piyo.'], sam: 'Palash (dhaak)', dak: 'shankh', upr: 'Moonstone (Chandrakant mani)' },
+    Mars: { e: ['Gussa aur jaldbaazi par kaboo; gaadi dhyaan se chalao.', 'Bhai-bandhuon se achhe sambandh rakho.', 'Roz thodi kasrat ya yoga karo (apni sehat ke hisaab se).'], daan: ['Masoor daal, gud, laal kapda, taamba', 'Mangalvar'], vrat: 'Mangalvar ka vrat.', path: ['Hanuman Chalisa roz, aur Mangalvar ko Sundarkand.', 'Hanuman ji ko sindoor-chola chadhao.'], lk: ['Mangalvar ko meethi revdi ya batashe behte paani mein bahao.', 'Mangalvar ko meetha daan karo.', 'Laal rumaal apne paas rakho.'], sam: 'Khair (Khadir)', dak: 'laal bail', upr: 'Carnelian (laal Akeek)' },
+    Mercury: { e: ['Behen, bua, beti aur chhoti ladkiyon ka samman karo.', 'Bolchaal saaf aur meethi rakho; hisaab-kitaab likh kar rakho.', 'Budhvar ko gaay ko hara chara ya palak khilao.'], daan: ['Saabut hari moong, hara kapda, hari sabziyan, kitaab-kalam', 'Budhvar'], vrat: 'Budhvar ka vrat.', path: ['Vishnu Sahasranama ka path.', 'Ganesh ji ki puja, "Om Gam Ganapataye Namah".'], lk: ['Phitkari se daant saaf karo.', 'Chhoti ladkiyon (kanya) ko hari cheez ya meetha do.', 'Budhvar ko gaay ko hara chara do.'], sam: 'Apamarg (chirchita / latjeera)', dak: 'sona', upr: 'Peridot ya Green Onyx' },
+    Jupiter: { e: ['Guru, maata-pita aur badon ka aashirwad lo; unki baat dhyaan se suno.', 'Guruvar ko maathe par kesar ya haldi ka tilak lagao.', 'Gyaan baanto: kisi ko padhao ya achhi kitaab do.'], daan: ['Chane ki daal, haldi, peela kapda, kele ya peele phal, kitaabein', 'Guruvar subah'], vrat: 'Guruvar ka vrat (Brihaspativar katha ke saath).', path: ['Vishnu puja ya Vishnu Sahasranama.', 'Guruvar ko peepal ko jal chadhao.'], lk: ['Kesar ka tilak maathe aur naabhi par.', 'Mandir mein chane ki daal ya haldi do.', 'Peepal ke ped ki seva karo.'], sam: 'Peepal (Ashvattha)', dak: 'peela vastra', upr: 'Sunela (Citrine)' },
+    Venus: { e: ['Patni aur ghar ki striyon ka samman karo; rishton mein imaandaari rakho.', 'Saaf-suthre kapde, ghar mein safai aur khushboo.', 'Kala, sangeet ya kisi sundar kaam mein samay do.'], daan: ['Chawal, dahi, ghee, safed mithai, safed kapda, itra', 'Shukravar'], vrat: 'Shukravar ka vrat (Lakshmi ji ya Santoshi Mata).', path: ['Lakshmi puja aur Shri Suktam.', 'Shukravar ko Durga ji ki aaradhana.'], lk: ['Gaay ko roti ya jowar khilao.', 'Mandir mein ghee aur kapoor do.', 'Patni ka samman karo; ghar ki stri ko safed cheez bhent karo.'], sam: 'Gular (Udumbar)', dak: 'safed ghoda', upr: 'Opal, Zircon ya safed Pukhraj' },
+    Saturn: { e: ['Mazdooron, safai karne walon aur buzurgon ki madad karo; naukaron se achha vyavhaar.', 'Sach bolo, samay ke paabandh raho; sharaab aur nashe se door raho.', 'Shanivar shaam peepal ke neeche sarson ke tel ka diya jalao.'], daan: ['Kaale til, sarson ka tel, saabut urad, kaala kapda ya kambal, loha, joote-chappal', 'Shanivar shaam'], vrat: 'Shanivar ka vrat.', path: ['Shanivar ko Hanuman Chalisa.', 'Dashrath krit Shani Stotra.', 'Shiv puja aur Mahamrityunjaya jaap.'], lk: ['Chhaya daan: katori mein sarson ka tel lo, usme apna chehra dekho, aur daan kar do (Shanivar).', 'Kauwon aur kaale kutte ko roti khilao.', 'Mazdooron ko khaana khilao.'], sam: 'Shami', dak: 'kaali gaay', upr: 'Jamunia (Amethyst) ya Neeli' },
+    Rahu: { e: ['Shortcut, jhooth aur nashe se door raho; kaam ke kaagaz saaf rakho.', 'Sasural walon se achhe sambandh rakho.', 'Roz thodi der dhyan; mobile aur screen ki lat kam karo.'], daan: ['Nariyal, kaale ya neele kapde, kambal, kaale til, sarson', 'Shanivar shaam'], vrat: 'Shanivar ka vrat.', path: ['Durga Saptashati ya Durga Chalisa.', 'Bhairav ji ki puja.'], lk: ['Jau ko doodh se dhokar behte paani mein bahao.', 'Kachcha koyla behte paani mein bahao (Shanivar).', 'Chaandi ki thos goli apne paas rakho.'], sam: 'Doob (Durva)', dak: 'loha', upr: 'Gomed hi; uparatna kam prachalit' },
+    Ketu: { e: ['Kutton ko roti ya khaana khilao.', 'Bachchon aur mama-paksh se achhe sambandh rakho.', 'Roz Ganesh ji ka naam lo, thoda dhyan ya jaap.'], daan: ['Do-rangi (kaala-safed) kambal, saat anaaj (satnaja), til', 'Mangalvar ya Shanivar'], vrat: 'Mangalvar ya Shanivar ka vrat; Ganesh Chaturthi.', path: ['Ganesh puja ya Ganesh Atharvashirsha.', 'Hanuman ji ki puja.'], lk: ['Kutta paalo ya roz kutte ko roti do.', 'Kaan mein sona pehno.', 'Kaala-safed kambal daan karo.'], sam: 'Kusha', dak: 'bakra (chhaag)', upr: 'Lehsunia hi; uparatna kam prachalit' }
+  },
+  hi: {
+    Sun: { e: ['रोज़ सूर्योदय के समय ताँबे के लोटे से सूर्य को जल दें (जल में थोड़ा गुड़ या लाल फूल)।', 'पिता, अधिकारी और सरकारी लोगों का सम्मान करें; उनसे बहस न करें।', 'सुबह जल्दी उठें और थोड़ी देर धूप में बैठें।'], daan: ['गेहूँ, गुड़, ताँबा, लाल या केसरिया कपड़ा', 'रविवार सुबह'], vrat: 'रविवार का व्रत (एक समय, बिना नमक का भोजन)।', path: ['आदित्य हृदय स्तोत्र (वाल्मीकि रामायण), रविवार या रोज़।', 'सूर्य के 12 नामों के साथ सूर्य नमस्कार (अपने स्वास्थ्य के अनुसार)।'], lk: ['रविवार को बहते पानी में गुड़ बहाएँ।', 'बंदर को गुड़-चना खिलाएँ।', 'कोई ज़रूरी काम शुरू करने से पहले थोड़ा मीठा खाकर पानी पिएँ।'], sam: 'आक (अर्क / मदार)', dak: 'गाय', upr: 'गार्नेट (रक्तमणि)' },
+    Moon: { e: ['माँ या माँ जैसी बुज़ुर्ग स्त्री के पैर छूकर आशीर्वाद लें।', 'रात को समय पर सोएँ; मन शांत रखने के लिए 10 मिनट ध्यान।', 'पानी खूब पिएँ; चाँदी के गिलास में पानी पीना शुभ माना जाता है।'], daan: ['चावल, दूध, मिश्री, सफ़ेद कपड़ा, चाँदी', 'सोमवार शाम'], vrat: 'सोमवार का व्रत, या पूर्णिमा का व्रत।', path: ['शिव जी को जल या दूध चढ़ाएँ और "ॐ नमः शिवाय" जपें।', 'सोमवार को शिव चालीसा या गौरी पूजा।'], lk: ['माँ से चाँदी या चावल लेकर अपने पास रखें।', 'दूध, पानी या चावल का दान करें।', 'चाँदी के बर्तन में पानी पिएँ।'], sam: 'पलाश (ढाक)', dak: 'शंख', upr: 'मूनस्टोन (चंद्रकांत मणि)' },
+    Mars: { e: ['गुस्से और जल्दबाज़ी पर काबू; वाहन ध्यान से चलाएँ।', 'भाई-बंधुओं से अच्छे संबंध रखें।', 'रोज़ थोड़ी कसरत या योग करें (अपने स्वास्थ्य के अनुसार)।'], daan: ['मसूर दाल, गुड़, लाल कपड़ा, ताँबा', 'मंगलवार'], vrat: 'मंगलवार का व्रत।', path: ['रोज़ हनुमान चालीसा, और मंगलवार को सुंदरकांड।', 'हनुमान जी को सिंदूर-चोला चढ़ाएँ।'], lk: ['मंगलवार को मीठी रेवड़ी या बताशे बहते पानी में बहाएँ।', 'मंगलवार को मीठा दान करें।', 'लाल रूमाल अपने पास रखें।'], sam: 'खैर (खदिर)', dak: 'लाल बैल', upr: 'कार्नेलियन (लाल अकीक)' },
+    Mercury: { e: ['बहन, बुआ, बेटी और छोटी बच्चियों का सम्मान करें।', 'बोलचाल साफ़ और मीठी रखें; हिसाब-किताब लिखकर रखें।', 'बुधवार को गाय को हरा चारा या पालक खिलाएँ।'], daan: ['साबुत हरी मूँग, हरा कपड़ा, हरी सब्ज़ियाँ, किताब-कलम', 'बुधवार'], vrat: 'बुधवार का व्रत।', path: ['विष्णु सहस्रनाम का पाठ।', 'गणेश जी की पूजा, "ॐ गं गणपतये नमः"।'], lk: ['फिटकरी से दाँत साफ़ करें।', 'छोटी कन्याओं को हरी वस्तु या मीठा दें।', 'बुधवार को गाय को हरा चारा दें।'], sam: 'अपामार्ग (चिरचिटा / लटजीरा)', dak: 'सोना', upr: 'पेरिडॉट या ग्रीन ओनिक्स' },
+    Jupiter: { e: ['गुरु, माता-पिता और बड़ों का आशीर्वाद लें; उनकी बात ध्यान से सुनें।', 'गुरुवार को माथे पर केसर या हल्दी का तिलक लगाएँ।', 'ज्ञान बाँटें: किसी को पढ़ाएँ या अच्छी किताब दें।'], daan: ['चने की दाल, हल्दी, पीला कपड़ा, केले या पीले फल, किताबें', 'गुरुवार सुबह'], vrat: 'गुरुवार का व्रत (बृहस्पतिवार कथा के साथ)।', path: ['विष्णु पूजा या विष्णु सहस्रनाम।', 'गुरुवार को पीपल को जल चढ़ाएँ।'], lk: ['केसर का तिलक माथे और नाभि पर।', 'मंदिर में चने की दाल या हल्दी दें।', 'पीपल के पेड़ की सेवा करें।'], sam: 'पीपल (अश्वत्थ)', dak: 'पीला वस्त्र', upr: 'सुनैला (सिट्रीन)' },
+    Venus: { e: ['पत्नी और घर की स्त्रियों का सम्मान करें; रिश्तों में ईमानदारी रखें।', 'साफ़-सुथरे कपड़े, घर में सफ़ाई और सुगंध।', 'कला, संगीत या किसी सुंदर काम में समय दें।'], daan: ['चावल, दही, घी, सफ़ेद मिठाई, सफ़ेद कपड़ा, इत्र', 'शुक्रवार'], vrat: 'शुक्रवार का व्रत (लक्ष्मी जी या संतोषी माता)।', path: ['लक्ष्मी पूजा और श्री सूक्त।', 'शुक्रवार को दुर्गा जी की आराधना।'], lk: ['गाय को रोटी या ज्वार खिलाएँ।', 'मंदिर में घी और कपूर दें।', 'पत्नी का सम्मान करें; घर की स्त्री को सफ़ेद वस्तु भेंट करें।'], sam: 'गूलर (उदुम्बर)', dak: 'सफ़ेद घोड़ा', upr: 'ओपल, ज़िरकॉन या सफ़ेद पुखराज' },
+    Saturn: { e: ['मज़दूरों, सफ़ाईकर्मियों और बुज़ुर्गों की मदद करें; सेवकों से अच्छा व्यवहार।', 'सच बोलें, समय के पाबंद रहें; शराब और नशे से दूर रहें।', 'शनिवार शाम पीपल के नीचे सरसों के तेल का दीया जलाएँ।'], daan: ['काले तिल, सरसों का तेल, साबुत उड़द, काला कपड़ा या कंबल, लोहा, जूते-चप्पल', 'शनिवार शाम'], vrat: 'शनिवार का व्रत।', path: ['शनिवार को हनुमान चालीसा।', 'दशरथ कृत शनि स्तोत्र।', 'शिव पूजा और महामृत्युंजय जप।'], lk: ['छाया दान: कटोरी में सरसों का तेल लें, उसमें अपना चेहरा देखें, और दान कर दें (शनिवार)।', 'कौओं और काले कुत्ते को रोटी खिलाएँ।', 'मज़दूरों को भोजन कराएँ।'], sam: 'शमी', dak: 'काली गाय', upr: 'जामुनिया (एमेथिस्ट) या नीली' },
+    Rahu: { e: ['शॉर्टकट, झूठ और नशे से दूर रहें; काम के काग़ज़ साफ़ रखें।', 'ससुराल वालों से अच्छे संबंध रखें।', 'रोज़ थोड़ी देर ध्यान; मोबाइल और स्क्रीन की लत कम करें।'], daan: ['नारियल, काले या नीले कपड़े, कंबल, काले तिल, सरसों', 'शनिवार शाम'], vrat: 'शनिवार का व्रत।', path: ['दुर्गा सप्तशती या दुर्गा चालीसा।', 'भैरव जी की पूजा।'], lk: ['जौ को दूध से धोकर बहते पानी में बहाएँ।', 'कच्चा कोयला बहते पानी में बहाएँ (शनिवार)।', 'चाँदी की ठोस गोली अपने पास रखें।'], sam: 'दूब (दूर्वा)', dak: 'लोहा', upr: 'गोमेद ही; उपरत्न कम प्रचलित' },
+    Ketu: { e: ['कुत्तों को रोटी या भोजन दें।', 'बच्चों और ननिहाल पक्ष से अच्छे संबंध रखें।', 'रोज़ गणेश जी का नाम लें, थोड़ा ध्यान या जप।'], daan: ['दो-रंगा (काला-सफ़ेद) कंबल, सात अनाज (सतनाजा), तिल', 'मंगलवार या शनिवार'], vrat: 'मंगलवार या शनिवार का व्रत; गणेश चतुर्थी।', path: ['गणेश पूजा या गणेश अथर्वशीर्ष।', 'हनुमान जी की पूजा।'], lk: ['कुत्ता पालें या रोज़ कुत्ते को रोटी दें।', 'कान में सोना पहनें।', 'काला-सफ़ेद कंबल दान करें।'], sam: 'कुशा', dak: 'बकरा (छाग)', upr: 'लहसुनिया ही; उपरत्न कम प्रचलित' }
+  },
+  en: {
+    Sun: { e: ['At sunrise, offer water to the Sun from a copper pot (a little jaggery or a red flower in it).', 'Respect your father, seniors and people in government; avoid arguing with them.', 'Wake early and sit in the morning sun for a while.'], daan: ['Wheat, jaggery, copper, red or saffron cloth', 'Sunday morning'], vrat: 'Sunday fast (one meal, without salt).', path: ['Aditya Hridaya Stotra (Valmiki Ramayana), on Sundays or daily.', 'Surya Namaskar with the 12 names of the Sun (as your health allows).'], lk: ['On Sunday, let jaggery flow in running water.', 'Feed jaggery and gram to monkeys.', 'Before starting important work, eat something sweet and drink water.'], sam: 'Arka (madar)', dak: 'a cow', upr: 'Garnet' },
+    Moon: { e: ['Touch the feet of your mother or an elderly lady and take her blessing.', 'Sleep on time; 10 minutes of meditation to keep the mind calm.', 'Drink enough water; drinking from a silver glass is held to be auspicious.'], daan: ['Rice, milk, sugar candy, white cloth, silver', 'Monday evening'], vrat: 'Monday fast, or the Purnima fast.', path: ['Offer water or milk to Lord Shiva and chant "Om Namah Shivaya".', 'Shiv Chalisa or Gauri puja on Mondays.'], lk: ['Take silver or rice from your mother and keep it with you.', 'Give milk, water or rice in charity.', 'Drink water from a silver vessel.'], sam: 'Palasha', dak: 'a conch', upr: 'Moonstone' },
+    Mars: { e: ['Control anger and haste; drive carefully.', 'Keep good relations with brothers and relatives.', 'Some exercise or yoga daily (as your health allows).'], daan: ['Red lentils (masoor), jaggery, red cloth, copper', 'Tuesday'], vrat: 'Tuesday fast.', path: ['Hanuman Chalisa daily, Sundarkand on Tuesdays.', 'Offer sindoor and chola to Hanuman ji.'], lk: ['On Tuesday, let sweet revdi or batashe flow in running water.', 'Give sweets in charity on Tuesdays.', 'Keep a red handkerchief with you.'], sam: 'Khadira (khair)', dak: 'a red bull', upr: 'Carnelian' },
+    Mercury: { e: ['Respect sisters, aunts, daughters and young girls.', 'Speak clearly and kindly; keep your accounts in writing.', 'On Wednesday, feed green fodder or spinach to a cow.'], daan: ['Whole green moong, green cloth, green vegetables, books and pens', 'Wednesday'], vrat: 'Wednesday fast.', path: ['Vishnu Sahasranama.', 'Ganesh puja, "Om Gam Ganapataye Namah".'], lk: ['Clean your teeth with alum (phitkari).', 'Give something green or sweet to young girls.', 'Feed green fodder to a cow on Wednesday.'], sam: 'Apamarga', dak: 'gold', upr: 'Peridot or green onyx' },
+    Jupiter: { e: ['Take blessings of teachers, parents and elders; listen to them.', 'On Thursday, apply a saffron or turmeric tilak.', 'Share knowledge: teach someone or give a good book.'], daan: ['Chana dal, turmeric, yellow cloth, bananas or yellow fruit, books', 'Thursday morning'], vrat: 'Thursday fast (with the Brihaspativar katha).', path: ['Vishnu puja or Vishnu Sahasranama.', 'Offer water to a peepal tree on Thursday.'], lk: ['Saffron tilak on the forehead and navel.', 'Give chana dal or turmeric at a temple.', 'Look after a peepal tree.'], sam: 'Ashvattha (peepal)', dak: 'a yellow garment', upr: 'Citrine' },
+    Venus: { e: ['Respect your wife and the women of the house; be honest in relationships.', 'Clean clothes, a clean and fragrant home.', 'Give time to art, music or something beautiful.'], daan: ['Rice, curd, ghee, white sweets, white cloth, perfume', 'Friday'], vrat: 'Friday fast (Lakshmi ji or Santoshi Mata).', path: ['Lakshmi puja and Shri Suktam.', 'Worship of Durga ji on Fridays.'], lk: ['Feed roti or jowar to a cow.', 'Give ghee and camphor at a temple.', 'Respect your wife; gift something white to a woman of the house.'], sam: 'Udumbara (gular)', dak: 'a white horse', upr: 'Opal, zircon or white sapphire' },
+    Saturn: { e: ['Help workers, cleaners and elderly people; treat helpers well.', 'Be truthful and punctual; stay away from alcohol and intoxicants.', 'On Saturday evening, light a mustard-oil lamp under a peepal tree.'], daan: ['Black sesame, mustard oil, whole urad, black cloth or blanket, iron, footwear', 'Saturday evening'], vrat: 'Saturday fast.', path: ['Hanuman Chalisa on Saturdays.', 'Shani Stotra of King Dasharatha.', 'Shiva puja and the Mahamrityunjaya mantra.'], lk: ['Chhaya daan: look at your face in a bowl of mustard oil and give it away (Saturday).', 'Feed roti to crows and to a black dog.', 'Feed workers.'], sam: 'Shami', dak: 'a black cow', upr: 'Amethyst' },
+    Rahu: { e: ['Avoid shortcuts, lies and intoxicants; keep your papers clean.', 'Keep good relations with your in-laws.', 'A few minutes of meditation daily; cut down screen addiction.'], daan: ['Coconut, black or blue cloth, blanket, black sesame, mustard', 'Saturday evening'], vrat: 'Saturday fast.', path: ['Durga Saptashati or Durga Chalisa.', 'Worship of Bhairav ji.'], lk: ['Wash barley in milk and let it flow in running water.', 'Let raw coal flow in running water (Saturday).', 'Keep a solid silver ball with you.'], sam: 'Durva grass', dak: 'iron', upr: 'Hessonite itself; sub-gems are not common' },
+    Ketu: { e: ['Feed roti or food to dogs.', 'Keep good relations with children and your mother\'s family.', 'Take Ganesh ji\'s name daily; a little meditation or japa.'], daan: ['Two-coloured (black and white) blanket, seven grains (satnaja), sesame', 'Tuesday or Saturday'], vrat: 'Tuesday or Saturday fast; Ganesh Chaturthi.', path: ['Ganesh puja or Ganesh Atharvashirsha.', 'Worship of Hanuman ji.'], lk: ['Keep a dog, or feed a dog roti daily.', 'Wear gold in the ear.', 'Give a black-and-white blanket in charity.'], sam: 'Kusha grass', dak: 'a goat', upr: 'Cat\'s eye itself; sub-gems are not common' }
+  }
+};
+const upL = lang => UP[lang] ? lang : (FB[lang] && UP[FB[lang]] ? FB[lang] : 'en');
+const UP_GEMI = { hn: 0, hi: 1, en: 2 };
+// which planets need care, and why
+const upU = lang => ({ ...UI.en, ...((FB[lang] && UI[FB[lang]]) || {}), ...(UI[lang] || {}) });
+function upayNeeds(c, U) {
+  U = U || upU(ui);
+  const T = k => U[k], now = A.dateToJd(new Date()), cd = A.currentDasha(c, now), ds = doshas(c), why = {};
+  const add = (p, s) => { (why[p] = why[p] || []).includes(s) || why[p].push(s); };
+  for (const p of A.ALL) {
+    const q = c.planets[p];
+    if (q.dignity === 'debilitated') add(p, T('rDeb'));
+    if (q.combust) add(p, T('rComb'));
+    if (A.PLANETS.includes(p) && planetState(p) === 'hard') add(p, U.rHard(q.house));
+  }
+  if (cd) { add(cd.md.lord, T('rMd')); add(cd.ad.lord, T('rAd')); }
+  if (ds.sadesati !== 'no') add('Saturn', T('rSade'));
+  if (ds.manglik === 'yes' || ds.manglik === 'part') add('Mars', T('rMang'));
+  if (ds.kaalsarp === 'yes') { add('Rahu', T('rKs')); add('Ketu', T('rKs')); }
+  if (ds.pitra === 'yes') add('Sun', T('rPitra'));
+  if (ds.grahan === 'yes') { const S = p => c.planets[p].sign; if ([S('Rahu'), S('Ketu')].includes(S('Sun'))) add('Sun', T('rGrahan')); if ([S('Rahu'), S('Ketu')].includes(S('Moon'))) add('Moon', T('rGrahan')); }
+  if (ds.guruchandal === 'yes') add('Jupiter', T('rGc'));
+  if (ds.angarak === 'yes') add('Mars', T('rAng'));
+  if (ds.shrapit === 'yes') add('Saturn', T('rShr'));
+  if (ds.vish === 'yes') add('Moon', T('rVish'));
+  if (ds.kemadruma === 'yes') add('Moon', T('rKem'));
+  return why;
+}
+function gemVerdict(c, p) {
+  if (p === 'Rahu' || p === 'Ketu') return 'ask';
+  const l1 = c.functional && Object.keys(c.functional).find(k => c.functional[k].houses.includes(1));
+  if (p === l1) return 'ok';
+  const hs = c.functional[p].houses, tri = hs.some(h => [5, 9].includes(h)), dus = hs.some(h => [6, 8, 12].includes(h));
+  if (tri) return dus || p === 'Saturn' ? 'ask' : 'ok';
+  return dus ? 'no' : 'ask';
+}
+// every remedy as [key, group, difficulty, text, extra]; the key is stable so ticks survive a language change
+function upayItems(p, lang) {
+  const L = upL(lang), d = UP[L][p], S = UPS[p], U = upU(L), rom = L !== 'hi', out = [];
+  const mt = m => rom ? `${m[0]}  (${m[1]})` : m[0];
+  d.e.forEach((x, i) => out.push([`${p}.e${i}`, 'gEasy', 'dE', x]));
+  out.push([`${p}.naam`, 'gMantra', 'dE', `${U.upNaam} ${mt(S.naam)}`]);
+  out.push([`${p}.sh`, 'gMantra', 'dE', U.upSh, rom ? `${S.sh[0]}\n${S.sh[1]}` : S.sh[0]]);
+  out.push([`${p}.beej`, 'gMantra', 'dM', `${U.upBeej} ${mt(S.beej)}`]);
+  out.push([`${p}.japa`, 'gMantra', 'dB', U.upJapa(S.japa)]);
+  out.push([`${p}.daan`, 'gDaan', 'dE', `${d.daan[0]} · ${U.upDaanW}: ${d.daan[1]}`]);
+  out.push([`${p}.vrat`, 'gVrat', 'dM', d.vrat]);
+  d.path.forEach((x, i) => out.push([`${p}.p${i}`, 'gPath', 'dM', x]));
+  d.lk.forEach((x, i) => out.push([`${p}.lk${i}`, 'gLk', 'dE', x]));
+  out.push([`${p}.havan`, 'gShastra', 'dB', U.upHavan(d.sam, d.dak)]);
+  const gi = UP_GEMI[L] != null ? UP_GEMI[L] : 2;
+  out.push([`${p}.gem`, 'gRatna', 'dC', `${U.upGem}: ${GEM[p][gi]} · ${U.upUpr}: ${d.upr} · ${U.upRud}: ${S.rud} mukhi`]);
+  return out;
+}
+const UP_GROUPS = ['gEasy', 'gMantra', 'gDaan', 'gVrat', 'gPath', 'gLk', 'gShastra', 'gRatna'];
+let upSel = null, upEasyOnly = false, upSelFor = null;
+const upKey = () => curId || 'cur';
+function upChosen() { const s = store.get() || {}; return ((s.upay || {})[upKey()]) || []; }
+function upSetChosen(list) { const s = store.get() || {}; const u = { ...(s.upay || {}) }; if (list.length) u[upKey()] = list; else delete u[upKey()]; store.set({ ...s, upay: u }); }
+function upText(key, lang) { const p = key.split('.')[0]; if (!UPS[p]) return null; const it = upayItems(p, lang).find(x => x[0] === key); return it ? it : null; }
+function upDefault(c) { const why = upayNeeds(c), ps = A.ALL.filter(p => why[p]); return ps.length ? ps : [A.currentDasha(c, A.dateToJd(new Date())).md.lord]; }
+function renderUpayInto(el) {
+  if (!el || !chart) return;
+  const c = chart, nm = N(), why = upayNeeds(c), chosen = new Set(upChosen());
+  if (!upSel || upSelFor !== c) { upSel = new Set(upDefault(c)); upSelFor = c; }
+  const dTag = d => `<span class="dtag ${d}">${esc(t(d))}</span>`;
+  const gemCls = { ok: 'g-ok', ask: 'g-ask', no: 'g-no' }, gemTxt = { ok: t('gemOkT'), ask: t('gemAskT'), no: t('gemNoT') };
+  const mine = [...chosen].map(k => upText(k, ui)).filter(Boolean);
+  let h = `<div class="upbar"><span class="small muted">${esc(t('upFor'))}:</span> ${A.ALL.map(p => `<button type="button" class="upchip${upSel.has(p) ? ' on' : ''}${why[p] ? ' need' : ''}" data-upp="${p}" aria-pressed="${upSel.has(p)}"><span class="dot pc-${p}"></span>${esc(nm.planets[p])}</button>`).join('')}</div>
+  <div class="seg upseg" role="group"><button type="button" data-upe="0" aria-pressed="${!upEasyOnly}">${esc(t('upAll'))}</button><button type="button" data-upe="1" aria-pressed="${upEasyOnly}">${esc(t('upEasy'))}</button></div>`;
+  if (!A.ALL.some(p => why[p] && !why[p].every(x => x === t('rMd') || x === t('rAd')))) h += `<p class="small muted">${esc(t('upNoNeed'))}</p>`;
+  h += `<div class="card flat upmine"><h3 style="margin-top:2px">${esc(t('upMine'))} (${mine.length})</h3>${mine.length ? `<ul class="uplist">${mine.map(it => `<li><b>${esc(nm.planets[it[0].split('.')[0]])}:</b> ${esc(it[3])}${it[4] ? `<br><span class="skt">${esc(it[4]).replace(/\n/g, '<br>')}</span>` : ''} <button type="button" class="lnk upx" data-upk="${esc(it[0])}" aria-label="remove">✕</button></li>`).join('')}</ul><p class="small muted">${esc(t('upMineNote'))}</p>` : `<p class="small muted">${esc(t('upMineNone'))}</p>`}</div>`;
+  h += `<details class="uprules"><summary>${esc(t('upRules'))}</summary><ul>${t('upR').map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">${esc(t('upMmj'))}<br><span class="skt">${esc(UP_MMJ[0])}${ui !== 'hi' && ui !== 'sa' ? '<br>' + esc(UP_MMJ[1]) : ''}</span></p></details>`;
+  A.ALL.filter(x => upSel.has(x)).forEach((p, pi) => {
+    const items = upayItems(p, ui).filter(x => !upEasyOnly || x[2] === 'dE'), gv = gemVerdict(c, p);
+    h += `<details class="card flat upcard"${pi < 3 || upSel.size <= 3 ? ' open' : ''}><summary><span class="dot pc-${p}"></span><b>${esc(nm.planets[p])}</b>${why[p] ? ` <span class="small muted">· ${esc(t('upWhy'))}: ${esc(why[p].join(', '))}</span>` : ''}</summary>`;
+    for (const g of UP_GROUPS) {
+      const gi = items.filter(x => x[1] === g); if (!gi.length) continue;
+      h += `<h4>${esc(t(g))}</h4>${g === 'gLk' ? `<p class="small muted">${esc(t('upLkNote'))}</p>` : ''}${g === 'gRatna' ? `<p class="small gemv ${gemCls[gv]}">${esc(gemTxt[gv])}</p>` : ''}<ul class="upitems">` +
+        gi.map(x => `<li><label><input type="checkbox" class="upchk" data-upk="${esc(x[0])}"${chosen.has(x[0]) ? ' checked' : ''}> <span>${esc(x[3])}${x[4] ? `<br><span class="skt">${esc(x[4]).replace(/\n/g, '<br>')}</span>` : ''}</span> ${dTag(x[2])}</label></li>`).join('') + '</ul>';
+    }
+    h += '</details>';
+  });
+  h += `<p class="small muted" style="max-width:80ch">${esc(t('upSrc'))}</p>`;
+  el.innerHTML = h;
+}
+function renderUpay() { renderUpayInto($('#upayBox')); renderUpayInto($('#ppfUpay')); }
+function initUpay() {
+  document.addEventListener('change', e => {
+    const b = e.target.closest && e.target.closest('.upchk'); if (!b) return;
+    const set = new Set(upChosen()); if (b.checked) set.add(b.dataset.upk); else set.delete(b.dataset.upk);
+    upSetChosen([...set]); renderUpay();
+  });
+  document.addEventListener('click', e => {
+    const ch = e.target.closest && e.target.closest('[data-upp]');
+    if (ch) { const p = ch.dataset.upp; if (upSel.has(p)) upSel.delete(p); else upSel.add(p); renderUpay(); return; }
+    const sg = e.target.closest && e.target.closest('[data-upe]');
+    if (sg) { upEasyOnly = sg.dataset.upe === '1'; renderUpay(); return; }
+    const x = e.target.closest && e.target.closest('.upx');
+    if (x) { upSetChosen(upChosen().filter(k => k !== x.dataset.upk)); renderUpay(); }
+  });
+}
+// Word report section, in the report language
+function upayDocx(D, T, nm, lang) {
+  const c = chart, L = upL(lang), U = upU(L), why = upayNeeds(c, U), chosen = upChosen().map(k => upText(k, lang)).filter(Boolean);
+  const ps = A.ALL.filter(p => (upSel && upSelFor === c ? upSel.has(p) : why[p])), list = ps.length ? ps : upDefault(c);
+  D.h(U.upT, 1);
+  if (chosen.length) { D.h(U.upChosen, 2); for (const it of chosen) D.bullet(`**${nm.planets[it[0].split('.')[0]]}:** ${it[3]}${it[4] ? ' ' + it[4].replace(/\n/g, ' / ') : ''}`); }
+  else D.p(U.upPdfNote);
+  D.h(U.upRules, 2); for (const r of U.upR) D.bullet(r);
+  D.p(`${U.upMmj} ${UP_MMJ[0]}${L !== 'hi' ? ' (' + UP_MMJ[1] + ')' : ''}`);
+  const gemTxt = { ok: U.gemOkT, ask: U.gemAskT, no: U.gemNoT };
+  for (const p of list) {
+    D.h(`${nm.planets[p]}${why[p] ? ' – ' + why[p].join(', ') : ''}`, 2);
+    const items = upayItems(p, lang);
+    for (const g of UP_GROUPS) {
+      const gi = items.filter(x => x[1] === g); if (!gi.length) continue;
+      D.p(`**${U[g]}**${g === 'gRatna' ? ' – ' + gemTxt[gemVerdict(c, p)] : ''}`);
+      for (const x of gi) D.bullet(`${x[3]}${x[4] ? ' ' + x[4].replace(/\n/g, ' / ') : ''} [${U[x[2]]}]`);
+    }
+  }
+  D.p(U.upSrc);
+}
+function upayHtml(lang) {
+  const c = chart, L = upL(lang), U = upU(L), nm = N(), why = upayNeeds(c, U), chosen = upChosen().map(k => upText(k, lang)).filter(Boolean);
+  const list = A.ALL.filter(p => (upSel && upSelFor === c ? upSel.has(p) : why[p])), ps = list.length ? list : upDefault(c);
+  let h = `<h2>${esc(U.upT)}</h2>`;
+  if (chosen.length) h += `<h3>${esc(U.upChosen)}</h3><ul>${chosen.map(it => `<li><b>${esc(nm.planets[it[0].split('.')[0]])}:</b> ${esc(it[3])}${it[4] ? '<br><i>' + esc(it[4]).replace(/\n/g, '<br>') + '</i>' : ''}</li>`).join('')}</ul>`;
+  h += `<h3>${esc(U.upRules)}</h3><ul>${U.upR.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
+  for (const p of ps) {
+    h += `<h3>${esc(nm.planets[p])}${why[p] ? ' – ' + esc(why[p].join(', ')) : ''}</h3>`;
+    const items = upayItems(p, lang);
+    for (const g of UP_GROUPS) { const gi = items.filter(x => x[1] === g); if (gi.length) h += `<p><b>${esc(U[g])}</b></p><ul>${gi.map(x => `<li>${esc(x[3])}${x[4] ? '<br><i>' + esc(x[4]).replace(/\n/g, '<br>') + '</i>' : ''}</li>`).join('')}</ul>`; }
+  }
+  return h + `<p><small>${esc(U.upSrc)}</small></p>`;
+}
+
 // ---------- own AI key (website and desktop app): full AI report and own questions with the user's own AI account ----------
 Object.assign(UI.en, {
   aiSetT: 'AI settings (use your own AI key)', aiSetNote: 'The full AI report and your own questions need an AI account. Paste an API key from any one company below. The key stays only in this browser on this device and goes straight to that company, nowhere else. Any charges are on that account.',
@@ -4630,7 +5080,7 @@ function initByok() {
 }
 
 // ---------- wiring ----------
-initPlaces();
+initPlaces(); initUpay();
 $('#iLang').innerHTML = REPORT_LANGS.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
 $('#f').addEventListener('submit', e => {
   e.preventDefault();
