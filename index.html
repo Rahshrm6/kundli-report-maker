@@ -302,6 +302,10 @@ tr.q-g td:first-child{border-left:4px solid #2e8b3d}tr.q-b td:first-child{border
 .vob li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding:2px 0}.vob li span{color:var(--soft)}
 .vread p{margin:0 0 10px;max-width:72ch}
 table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24ch}table.mudda tr.now td{background:var(--haldi)}
+.aiset{margin:12px 0;max-width:900px}.aiset summary{cursor:pointer;font-weight:700;padding:4px 0}
+.aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 16px;margin:10px 0}
+.keyrow{display:flex;gap:6px}.keyrow input{flex:1;min-width:0}
+#aiState.ok{color:light-dark(#1d6b2a,#9be3a8)}#aiState.bad{color:var(--danger)}
 </style>
 </head>
 <body>
@@ -622,6 +626,7 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
   <h3 data-t="askTitle"></h3>
   <p class="hint" data-t="askNote"></p>
   <label for="iAsk" class="small" data-t="askLabel"></label>
+  <p class="small" id="askHint" hidden><span data-t="aiNoKey"></span> <button type="button" class="btn alt sm" id="bAskSet" data-t="aiNoKeyBtn"></button></p>
   <textarea id="iAsk" rows="3"></textarea>
   <div class="btns" style="margin-top:10px"><button class="btn" id="bAsk" type="button" data-t="ask"></button></div>
   <div id="askOut" class="chip" style="margin-top:12px;max-width:820px" aria-live="polite"></div>
@@ -638,6 +643,18 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
 <section class="screen report" id="s-report" hidden>
   <h2 data-t="report"></h2>
   <p data-t="reportIntro" style="max-width:70ch"></p>
+  <details class="card flat aiset" id="aiSet" hidden>
+    <summary data-t="aiSetT"></summary>
+    <p class="small" data-t="aiSetNote" style="max-width:75ch"></p>
+    <p class="small muted" data-t="aiSetFree"></p>
+    <div class="aigrid">
+      <label><span data-t="aiProv"></span><select id="aiProv"></select></label>
+      <label><span data-t="aiKey"></span><span class="keyrow"><input id="aiKey" type="password" autocomplete="off" spellcheck="false"><button type="button" class="btn alt sm" id="bAiShow" aria-label="Show or hide key"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <label><span data-t="aiModel"></span><input id="aiModel" list="aiModels" autocomplete="off" spellcheck="false"><datalist id="aiModels"></datalist></label>
+    </div>
+    <div class="btns"><button type="button" class="btn" id="bAiSave" data-t="aiSave"></button><button type="button" class="btn alt" id="bAiDel" data-t="aiRemove"></button><a class="lnk" id="aiGet" href="#" target="_blank" rel="noopener noreferrer" data-t="aiGetKey"></a></div>
+    <p class="status" id="aiState" role="status"></p>
+  </details>
   <div class="btns" style="margin:12px 0">
     <label style="min-width:15em"><span data-t="reportLang"></span><select id="iLang"></select></label>
   </div>
@@ -661,7 +678,6 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
   <div class="card dlg"><h3 id="instT" data-t="installT" style="margin-top:0"></h3><div id="instDl" hidden><p data-t="dlAppIntro" style="margin-top:0"></p><div class="btns"><a class="btn" id="aWin" href="downloads/Kundli-Report-Maker-Setup.exe" download data-t="dlWin"></a><a class="btn alt" id="aMac" href="downloads/Kundli-Report-Maker-Mac.zip" download data-t="dlMac"></a></div><p class="small muted" data-t="dlAppNote"></p><h4 data-t="dlOrBrowser" style="margin:14px 0 4px"></h4></div><ol id="instSteps"></ol><div class="btns"><button type="button" class="btn" id="bInstClose" data-t="closeBtn"></button></div></div>
 </div>
 <script>
-const __LITE__ = true;
 /* Kundli engine: sidereal (Lahiri) positions, vargas, dashas, transits, ashtakavarga, varshphal. */
 const Astro = (() => {
   const D2R = Math.PI / 180;
@@ -2098,10 +2114,10 @@ function mdToHtml(md) {
   }
   close(); return out.join('');
 }
-function errText(e) { const c = e && e.code; return c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled' ? t('notGranted') : c === 'rate_limited' ? t('limited') : t('failed'); }
+function errText(e) { const c = e && e.code; if (c === 'bad_key') return t('aiBadKey'); if (c === 'no_key') return t('aiNoKey'); if (c === 'net') return t('aiNet'); if (c === 'ai_error') return `${t('aiErr')} ${e.detail || ''}`; return c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled' ? t('notGranted') : c === 'rate_limited' ? t('limited') : t('failed'); }
 async function generate() {
   if (busy || !chart) return;
-  if (!sampleFn) { $('#genStatus').textContent = t('aiOff'); return; }
+  if (!sampleFn) { $('#genStatus').textContent = t(BYOK_OK ? 'aiNoKey' : 'aiOff'); if (BYOK_OK) $('#aiSet').open = true; return; }
   busy = true; $('#bGen').disabled = true; $('#bStop').hidden = false;
   const lang = $('#iLang').value, rtl = lang === 'ur';
   report = { lang }; $('#reportOut').innerHTML = '';
@@ -2535,7 +2551,7 @@ function showAnswer(id) {
 async function askClaude() {
   const q = $('#iAsk').value.trim();
   if (!q) { $('#askOut').textContent = t('askEmpty'); return; }
-  if (!sampleFn) { $('#askOut').textContent = t('aiOff'); return; }
+  if (!sampleFn) { $('#askOut').textContent = t(BYOK_OK ? 'aiNoKey' : 'aiOff'); return; }
   const lang = $('#iLang').value, L = REPORT_LANGS.find(x => x[0] === lang);
   $('#bAsk').disabled = true; $('#askOut').innerHTML = `<p class="muted">${esc(t('thinking'))}</p>`;
   const prompt = `You are an experienced, kind Vedic astrologer (Parashari, Lahiri ayanamsa). Answer the person's question from their chart below.
@@ -4411,6 +4427,148 @@ function varshaDocx(D, T, nm, f) {
   D.p(T('vNote'));
 }
 
+// ---------- own AI key (website and desktop app): full AI report and own questions with the user's own AI account ----------
+Object.assign(UI.en, {
+  aiSetT: 'AI settings (use your own AI key)', aiSetNote: 'The full AI report and your own questions need an AI account. Paste an API key from any one company below. The key stays only in this browser on this device and goes straight to that company, nowhere else. Any charges are on that account.',
+  aiSetFree: 'Easiest start: Google Gemini. Google AI Studio gives a key without a card, with daily limits.', aiProv: 'AI company', aiKey: 'API key', aiModel: 'Model', aiGetKey: 'Get a key', aiSave: 'Save and test', aiRemove: 'Remove key',
+  aiOk: 'Working. Using {m}.', aiTesting: 'Checking the key…', aiBadKey: 'This key did not work. Check it or make a new one.', aiErr: 'The AI service returned an error:', aiNoKey: 'To use this, add your own AI key in "AI settings" on the Full report page.', aiNoKeyBtn: 'Open AI settings', aiRemoved: 'Key removed from this device.', aiNet: 'Could not reach the AI service. Check the internet connection.'
+});
+Object.assign(UI.hn, {
+  aiSetT: 'AI settings (apni AI key lagao)', aiSetNote: 'Poori AI report aur apne sawaal ke liye ek AI account chahiye. Neeche kisi bhi ek company ki API key daalo. Key sirf is device ke is browser mein rehti hai aur seedhe usi company ko jaati hai, kahin aur nahi. Koi kharcha ho to wo usi account par lagta hai.',
+  aiSetFree: 'Sabse aasaan: Google Gemini. Google AI Studio se bina card ke key mil jaati hai, roz ki limit ke saath.', aiProv: 'AI company', aiKey: 'API key', aiModel: 'Model', aiGetKey: 'Key yahan se lo', aiSave: 'Save karo aur check karo', aiRemove: 'Key hatao',
+  aiOk: 'Chal raha hai. Model: {m}.', aiTesting: 'Key check ho rahi hai…', aiBadKey: 'Ye key nahi chali. Dobara check karo ya nayi key banao.', aiErr: 'AI service ne error diya:', aiNoKey: 'Iske liye Poori report page par "AI settings" mein apni AI key daalo.', aiNoKeyBtn: 'AI settings kholo', aiRemoved: 'Key is device se hata di.', aiNet: 'AI service tak nahi pahunch paaye. Internet check karo.'
+});
+Object.assign(UI.hi, {
+  aiSetT: 'AI सेटिंग (अपनी AI key लगाएँ)', aiSetNote: 'पूरी AI रिपोर्ट और अपने सवालों के लिए एक AI खाता चाहिए। नीचे किसी भी एक कंपनी की API key डालें। key सिर्फ़ इस डिवाइस के इस ब्राउज़र में रहती है और सीधे उसी कंपनी को जाती है, कहीं और नहीं। कोई शुल्क हो तो वह उसी खाते पर लगता है।',
+  aiSetFree: 'सबसे आसान: Google Gemini। Google AI Studio से बिना कार्ड के key मिल जाती है, रोज़ की सीमा के साथ।', aiProv: 'AI कंपनी', aiKey: 'API key', aiModel: 'मॉडल', aiGetKey: 'key यहाँ से लें', aiSave: 'सेव करें और जाँचें', aiRemove: 'key हटाएँ',
+  aiOk: 'चल रहा है। मॉडल: {m}।', aiTesting: 'key जाँची जा रही है…', aiBadKey: 'यह key नहीं चली। दोबारा जाँचें या नई key बनाएँ।', aiErr: 'AI सेवा ने त्रुटि दी:', aiNoKey: 'इसके लिए पूरी रिपोर्ट पेज पर "AI सेटिंग" में अपनी AI key डालें।', aiNoKeyBtn: 'AI सेटिंग खोलें', aiRemoved: 'key इस डिवाइस से हटा दी गई।', aiNet: 'AI सेवा तक नहीं पहुँच पाए। इंटरनेट जाँचें।'
+});
+
+const BYOK_OK = !LITE && typeof window !== 'undefined' && typeof window.claude === 'undefined' && typeof fetch === 'function';
+const AI_PROV = {
+  gemini: { name: 'Google Gemini', url: 'https://aistudio.google.com/apikey', def: 'gemini-flash-latest' },
+  openai: { name: 'OpenAI (ChatGPT)', url: 'https://platform.openai.com/api-keys', def: 'gpt-4o-mini' },
+  anthropic: { name: 'Anthropic (Claude)', url: 'https://console.anthropic.com/settings/keys', def: 'claude-sonnet-latest' },
+  openrouter: { name: 'OpenRouter (many models)', url: 'https://openrouter.ai/keys', def: 'openrouter/auto' }
+};
+const AI_STORE = 'kundli-ai-v1';
+const aiGet = () => { try { const v = JSON.parse(localStorage.getItem(AI_STORE) || 'null'); return v && v.p && v.key ? v : null; } catch (e) { return null; } };
+const aiSet = v => { try { if (v) localStorage.setItem(AI_STORE, JSON.stringify(v)); else localStorage.removeItem(AI_STORE); } catch (e) { } };
+const verKey = id => (String(id).match(/\d+(\.\d+)?/g) || []).map(Number);
+const verCmp = (a, b) => { const x = verKey(a), y = verKey(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; };
+function aiErrFrom(status, body) {
+  let msg = ''; try { const j = JSON.parse(body); msg = (j.error && (j.error.message || j.error.type)) || j.message || ''; } catch (e) { msg = String(body || '').slice(0, 200); }
+  const e = new Error(msg); e.code = status === 401 || status === 403 || /api.?key|auth/i.test(msg) && status === 400 ? 'bad_key' : status === 429 ? 'rate_limited' : 'ai_error'; e.detail = msg; return e;
+}
+function aiHeaders(p, key) {
+  if (p === 'gemini') return { 'x-goog-api-key': key, 'content-type': 'application/json' };
+  if (p === 'anthropic') return { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'content-type': 'application/json' };
+  if (p === 'openrouter') return { authorization: 'Bearer ' + key, 'content-type': 'application/json', 'HTTP-Referer': location.origin && location.origin !== 'null' ? location.origin : 'https://kundli-report-maker.app', 'X-Title': 'Kundli Report Maker' };
+  return { authorization: 'Bearer ' + key, 'content-type': 'application/json' };
+}
+async function aiListModels(p, key) {
+  const H = aiHeaders(p, key);
+  const url = { gemini: 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', openai: 'https://api.openai.com/v1/models', anthropic: 'https://api.anthropic.com/v1/models?limit=100', openrouter: 'https://openrouter.ai/api/v1/models' }[p];
+  const r = await fetch(url, { headers: p === 'openrouter' ? {} : H });
+  const body = await r.text(); if (!r.ok) throw aiErrFrom(r.status, body);
+  const j = JSON.parse(body);
+  if (p === 'gemini') {
+    const ids = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, '')).filter(id => /^gemini/.test(id) && !/embed|aqa|image|tts|audio|live|vision|thinking-exp|learnlm|robotics|computer/.test(id));
+    const stable = ids.filter(id => /flash/.test(id) && !/lite|preview|exp/.test(id)).sort(verCmp), any = ids.filter(id => /flash/.test(id) && !/lite/.test(id)).sort(verCmp);
+    return { ids, def: ids.includes('gemini-flash-latest') ? 'gemini-flash-latest' : stable[0] || any[0] || ids[0] };
+  }
+  if (p === 'openai') {
+    const ids = (j.data || []).map(m => m.id).filter(id => /^(gpt|o\d|chatgpt)/.test(id) && !/audio|realtime|transcribe|tts|image|search|instruct|embedding|codex|moderation|\d{4}-\d{2}-\d{2}/.test(id));
+    const minis = ids.filter(id => /^gpt-[\d.]+o?-mini$/.test(id)).sort(verCmp);
+    return { ids, def: minis[0] || ids.sort(verCmp)[0] };
+  }
+  if (p === 'anthropic') { const ids = (j.data || []).map(m => m.id); return { ids, def: ids.find(id => /sonnet/.test(id)) || ids[0] }; }
+  const ids = (j.data || []).map(m => m.id);
+  return { ids: ['openrouter/auto', ...ids.filter(id => /:free$/.test(id)).slice(0, 40), ...ids.filter(id => !/:free$/.test(id)).slice(0, 60)], def: 'openrouter/auto' };
+}
+async function aiStream(cfg, prompt, opts = {}) {
+  const { p, key, model } = cfg, H = aiHeaders(p, key);
+  let url, body;
+  if (p === 'gemini') { url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`; body = { contents: [{ role: 'user', parts: [{ text: prompt }] }] }; }
+  else if (p === 'anthropic') { url = 'https://api.anthropic.com/v1/messages'; body = { model, max_tokens: 8000, stream: true, messages: [{ role: 'user', content: prompt }] }; }
+  else { url = p === 'openrouter' ? 'https://openrouter.ai/api/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions'; body = { model, stream: true, messages: [{ role: 'user', content: prompt }] }; }
+  let acc = '';
+  const fail = e => { if (opts.signal && opts.signal.aborted) { const c = new Error('cancelled'); c.code = 'cancelled'; c.text = acc; throw c; } if (!e.code) { e.code = 'net'; } if (acc) e.text = acc; throw e; };
+  let r;
+  try { r = await fetch(url, { method: 'POST', headers: H, body: JSON.stringify(body), signal: opts.signal }); } catch (e) { fail(e); }
+  if (!r.ok) { const t0 = await r.text().catch(() => ''); fail(aiErrFrom(r.status, t0)); }
+  const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+  const pick = j => {
+    if (p === 'gemini') return ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).filter(x => !x.thought).map(x => x.text || '').join('');
+    if (p === 'anthropic') { if (j.type === 'error') throw aiErrFrom(500, JSON.stringify(j)); return j.type === 'content_block_delta' && j.delta && j.delta.type === 'text_delta' ? j.delta.text : ''; }
+    if (j.error) throw aiErrFrom(500, JSON.stringify(j));
+    return (j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content) || '';
+  };
+  try {
+    for (; ;) {
+      const { value, done } = await rd.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!line.startsWith('data:')) continue;
+        const d = line.slice(5).trim(); if (!d || d === '[DONE]') continue;
+        let j; try { j = JSON.parse(d); } catch (e) { continue; }
+        const tx = pick(j); if (tx) { acc += tx; if (opts.onText) opts.onText({ text: acc }); }
+      }
+    }
+  } catch (e) { fail(e); }
+  return acc;
+}
+function makeByokSample() {
+  const fn = async (prompt, opts = {}) => { const cfg = aiGet(); if (!cfg) { const e = new Error('no key'); e.code = 'no_key'; throw e; } return { text: await aiStream(cfg, prompt, opts) }; };
+  fn.json = async (prompt, opts = {}) => { const { text } = await fn(prompt, opts); const m = text.match(/\{[\s\S]*\}/); return JSON.parse(m ? m[0] : text); };
+  return fn;
+}
+function byokStatus(msg, cls) { const el = $('#aiState'); if (el) { el.textContent = msg; el.className = 'status' + (cls ? ' ' + cls : ''); } }
+function renderAiSettings() {
+  const box = $('#aiSet'); if (!box) return;
+  box.hidden = !BYOK_OK; if (!BYOK_OK) return;
+  const cfg = aiGet() || { p: 'gemini', key: '', model: '' };
+  $('#aiProv').innerHTML = Object.entries(AI_PROV).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
+  $('#aiProv').value = cfg.p; $('#aiKey').value = cfg.key || ''; $('#aiModel').value = cfg.model || '';
+  $('#aiGet').href = AI_PROV[cfg.p].url;
+  if (cfg.key) byokStatus(t('aiOk').replace('{m}', cfg.model || AI_PROV[cfg.p].def), 'ok');
+}
+async function aiSaveTest() {
+  const p = $('#aiProv').value, key = $('#aiKey').value.trim(); let model = $('#aiModel').value.trim();
+  if (!key) { byokStatus(t('aiBadKey'), 'bad'); return; }
+  byokStatus(t('aiTesting')); $('#bAiSave').disabled = true;
+  try {
+    const lm = await aiListModels(p, key);
+    $('#aiModels').innerHTML = lm.ids.slice(0, 150).map(id => `<option value="${esc(id)}"></option>`).join('');
+    if (!model || (lm.ids.length && !lm.ids.includes(model) && p !== 'openrouter')) model = lm.def || AI_PROV[p].def;
+    $('#aiModel').value = model;
+    const cfg = { p, key, model };
+    await aiStream(cfg, 'Reply with the single word: OK', {});
+    aiSet(cfg); sampleFn = makeByokSample(); byokStatus(t('aiOk').replace('{m}', model), 'ok'); syncAiUi();
+  } catch (e) {
+    byokStatus(e.code === 'bad_key' ? t('aiBadKey') : e.code === 'rate_limited' ? t('limited') : e.code === 'net' ? t('aiNet') : `${t('aiErr')} ${e.detail || e.message || ''}`, 'bad');
+  }
+  $('#bAiSave').disabled = false;
+}
+function syncAiUi() {
+  if (!BYOK_OK) return;
+  const has = !!aiGet();
+  if ($('#genStatus') && !busy) $('#genStatus').textContent = has ? '' : t('aiNoKey');
+  if ($('#askHint')) $('#askHint').hidden = has;
+}
+function initByok() {
+  if (!BYOK_OK) return;
+  if (aiGet()) sampleFn = makeByokSample();
+  renderAiSettings(); syncAiUi();
+  $('#aiProv').addEventListener('change', () => { $('#aiGet').href = AI_PROV[$('#aiProv').value].url; $('#aiModel').value = ''; $('#aiModels').innerHTML = ''; });
+  $('#bAiSave').addEventListener('click', aiSaveTest);
+  $('#bAiDel').addEventListener('click', () => { aiSet(null); sampleFn = null; $('#aiKey').value = ''; byokStatus(t('aiRemoved')); syncAiUi(); });
+  $('#bAiShow').addEventListener('click', () => { const k = $('#aiKey'); k.type = k.type === 'password' ? 'text' : 'password'; });
+  $('#bAskSet').addEventListener('click', () => { go('s-report'); $('#aiSet').open = true; setTimeout(() => { try { $('#aiKey').focus(); } catch (e) { } }, 50); });
+}
+
 // ---------- wiring ----------
 initPlaces();
 $('#iLang').innerHTML = REPORT_LANGS.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
@@ -4463,7 +4621,7 @@ applyHomeMode();
 go('s-home', false);
 
 (async () => {
-  if (!window.claude || !window.claude.use) { if (!LITE) $('#genStatus').textContent = t('aiOff'); return; }
+  if (!window.claude || !window.claude.use) { if (BYOK_OK) initByok(); else if (!LITE) $('#genStatus').textContent = t('aiOff'); return; }
   dlPromise = window.claude.use('downloads').catch(() => null);
   if (!LITE) { try { sampleFn = await window.claude.use('sample'); } catch (e) { sampleFn = null; } }
   try { downloads = await dlPromise; } catch (e) { downloads = null; }
