@@ -303,6 +303,7 @@ tr.q-g td:first-child{border-left:4px solid #2e8b3d}tr.q-b td:first-child{border
 .vread p{margin:0 0 10px;max-width:72ch}
 table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24ch}table.mudda tr.now td{background:var(--haldi)}
 .aiset{margin:12px 0;max-width:900px}.aiset summary{cursor:pointer;font-weight:700;padding:4px 0}
+.orlogin{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--haldi)}.orlogin p{margin:4px 0 10px;max-width:75ch}#aiAdv{margin:10px 0}#aiAdv summary{cursor:pointer;font-weight:600;color:var(--soft)}
 .aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 16px;margin:10px 0}
 .keyrow{display:flex;gap:6px}.keyrow input{flex:1;min-width:0}
 #aiState.ok{color:light-dark(#1d6b2a,#9be3a8)}#aiState.bad{color:var(--danger)}
@@ -646,14 +647,18 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
   <details class="card flat aiset" id="aiSet" hidden>
     <summary data-t="aiSetT"></summary>
     <p class="small" data-t="aiSetNote" style="max-width:75ch"></p>
+    <div class="orlogin"><b data-t="aiLoginT"></b><p class="small" data-t="aiLoginNote"></p><button type="button" class="btn" id="bOrLogin" data-t="aiLoginBtn"></button><p class="small muted" id="orNA" data-t="aiLoginNA" hidden></p></div>
+    <details id="aiAdv"><summary data-t="aiAdvT"></summary>
     <p class="small muted" data-t="aiSetFree"></p>
     <div class="aigrid">
       <label><span data-t="aiProv"></span><select id="aiProv"></select></label>
       <label><span data-t="aiKey"></span><span class="keyrow"><input id="aiKey" type="password" autocomplete="off" spellcheck="false"><button type="button" class="btn alt sm" id="bAiShow" aria-label="Show or hide key"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
       <label><span data-t="aiModel"></span><input id="aiModel" list="aiModels" autocomplete="off" spellcheck="false"><datalist id="aiModels"></datalist></label>
     </div>
-    <div class="btns"><button type="button" class="btn" id="bAiSave" data-t="aiSave"></button><button type="button" class="btn alt" id="bAiDel" data-t="aiRemove"></button><a class="lnk" id="aiGet" href="#" target="_blank" rel="noopener noreferrer" data-t="aiGetKey"></a></div>
+    <div class="btns"><button type="button" class="btn" id="bAiSave" data-t="aiSave"></button><a class="lnk" id="aiGet" href="#" target="_blank" rel="noopener noreferrer" data-t="aiGetKey"></a></div>
+    </details>
     <p class="status" id="aiState" role="status"></p>
+    <div class="btns"><button type="button" class="btn alt sm" id="bAiDel" data-t="aiLogout"></button></div>
   </details>
   <div class="btns" style="margin:12px 0">
     <label style="min-width:15em"><span data-t="reportLang"></span><select id="iLang"></select></label>
@@ -675,7 +680,7 @@ table.mudda td:first-child{white-space:nowrap}table.mudda td.small{min-width:24c
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="overlay" id="installPanel" hidden role="dialog" aria-modal="true" aria-labelledby="instT">
-  <div class="card dlg"><h3 id="instT" data-t="installT" style="margin-top:0"></h3><div id="instDl" hidden><p data-t="dlAppIntro" style="margin-top:0"></p><div class="btns"><a class="btn" id="aWin" href="downloads/Kundli-Report-Maker-Setup.exe" download data-t="dlWin"></a><a class="btn alt" id="aMac" href="downloads/Kundli-Report-Maker-Mac.zip" download data-t="dlMac"></a></div><p class="small muted" data-t="dlAppNote"></p><h4 data-t="dlOrBrowser" style="margin:14px 0 4px"></h4></div><ol id="instSteps"></ol><div class="btns"><button type="button" class="btn" id="bInstClose" data-t="closeBtn"></button></div></div>
+  <div class="card dlg"><h3 id="instT" data-t="installT" style="margin-top:0"></h3><div id="instDl" hidden><p data-t="dlAppIntro" style="margin-top:0"></p><div class="btns"><a class="btn" id="aWin" href="downloads/Kundli-Report-Maker-Setup.exe" download data-t="dlWin"></a><a class="btn alt" id="aMac" href="downloads/Kundli-Report-Maker-Mac.dmg" download data-t="dlMac"></a></div><p class="small muted" data-t="dlAppNote"></p><h4 data-t="dlOrBrowser" style="margin:14px 0 4px"></h4></div><ol id="instSteps"></ol><div class="btns"><button type="button" class="btn" id="bInstClose" data-t="closeBtn"></button></div></div>
 </div>
 <script>
 /* Kundli engine: sidereal (Lahiri) positions, vargas, dashas, transits, ashtakavarga, varshphal. */
@@ -2114,7 +2119,7 @@ function mdToHtml(md) {
   }
   close(); return out.join('');
 }
-function errText(e) { const c = e && e.code; if (c === 'bad_key') return t('aiBadKey'); if (c === 'no_key') return t('aiNoKey'); if (c === 'net') return t('aiNet'); if (c === 'ai_error') return `${t('aiErr')} ${e.detail || ''}`; return c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled' ? t('notGranted') : c === 'rate_limited' ? t('limited') : t('failed'); }
+function errText(e) { const c = e && e.code; if (c === 'bad_key') return t('aiBadKey'); if (c === 'credit') return t('aiCredit'); if (c === 'no_key') return t('aiNoKey'); if (c === 'net') return t('aiNet'); if (c === 'ai_error') return `${t('aiErr')} ${e.detail || ''}`; return c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled' ? t('notGranted') : c === 'rate_limited' ? t('limited') : t('failed'); }
 async function generate() {
   if (busy || !chart) return;
   if (!sampleFn) { $('#genStatus').textContent = t(BYOK_OK ? 'aiNoKey' : 'aiOff'); if (BYOK_OK) $('#aiSet').open = true; return; }
@@ -3208,7 +3213,7 @@ function initShell() {
 }
 
 // ---------- detailed view: one-page kundli sheet, pro planet table, install help ----------
-Object.assign(UI.en, { dlAppIntro: 'Install it like a normal program, with its own icon in the Start menu or Applications:', dlWin: 'Windows app (.exe)', dlMac: 'Mac app (.zip)', dlAppNote: 'Windows may say "Windows protected your PC" the first time: click More info, then Run anyway. On a Mac, read the note inside the zip.', dlOrBrowser: 'Or install from the browser:',
+Object.assign(UI.en, { dlAppIntro: 'Install it like a normal program, with its own icon in the Start menu or Applications:', dlWin: 'Windows app (.exe)', dlMac: 'Mac app (.dmg)', dlAppNote: 'Windows may say "Windows protected your PC" the first time: click More info, then Run anyway. Mac: open the .dmg, drag the app into Applications; the first time, allow it in System Settings > Privacy & Security > Open Anyway.', dlOrBrowser: 'Or install from the browser:',
   secSheet: 'Full chart sheet', sheetNote: 'Everything an astrologer looks at first, on one page: birth data, panchang, avakhada, three charts, full graha spasht with speed, dignity, avastha and karaka, bhava spasht, dasha, drishti and maitri.',
   viewMode: 'View', hmSimple: 'Simple', hmPro: 'Detailed', nowName: 'This moment (Prashna)', nowBtn: 'Use current time',
   sample: 'This is the chart for this moment (a Prashna chart), not of any person. Enter birth details to make a kundli.',
@@ -3225,7 +3230,7 @@ Object.assign(UI.en, { dlAppIntro: 'Install it like a normal program, with its o
   installSteps: ['Windows or Mac, Google Chrome: menu ⋮ (top right) → "Cast, save, and share" → "Install page as app…" → Install.', 'Microsoft Edge: menu … → Apps → "Install this site as an app".', 'Mac, Safari (macOS Sonoma 14 or newer): File menu → "Add to Dock".', 'After that it opens in its own window, with its own icon, from the Start menu or the Dock.', 'If you have this app as an .html file, you can also just double-click it to run it without internet.'],
   sheetDocH: 'Detailed chart data'
 });
-Object.assign(UI.hn, { dlAppIntro: 'Aam program ki tarah install karo, Start menu ya Applications mein apne icon ke saath:', dlWin: 'Windows app (.exe)', dlMac: 'Mac app (.zip)', dlAppNote: 'Windows pehli baar "Windows protected your PC" dikha sakta hai: More info dabao, phir Run anyway. Mac par zip ke andar wala note padho.', dlOrBrowser: 'Ya browser se install karo:',
+Object.assign(UI.hn, { dlAppIntro: 'Aam program ki tarah install karo, Start menu ya Applications mein apne icon ke saath:', dlWin: 'Windows app (.exe)', dlMac: 'Mac app (.dmg)', dlAppNote: 'Windows pehli baar "Windows protected your PC" dikha sakta hai: More info dabao, phir Run anyway. Mac: .dmg kholo, app ko Applications mein drag karo; pehli baar System Settings > Privacy & Security > Open Anyway dabana padta hai.', dlOrBrowser: 'Ya browser se install karo:',
   secSheet: 'Poori kundli (ek page)', sheetNote: 'Jyotishacharya kundli mein sabse pehle jo dekhte hain, wo sab ek page par: janm vivran, panchang, avakhada, teen chart, gati-sthiti-avastha-karak ke saath poora graha spasht, bhav spasht, dasha, drishti aur maitri.',
   viewMode: 'Dekhne ka tareeka', hmSimple: 'Saral', hmPro: 'Vistrit', nowName: 'Abhi ka samay (Prashna kundli)', nowBtn: 'Abhi ka samay',
   sample: 'Ye abhi ke samay ki (Prashna) kundli hai, kisi vyakti ki nahi. Kundli banane ke liye janm ki details daalo.',
@@ -3242,7 +3247,7 @@ Object.assign(UI.hn, { dlAppIntro: 'Aam program ki tarah install karo, Start men
   installSteps: ['Windows ya Mac par Google Chrome: upar daayein ⋮ menu → "Cast, save, and share" → "Install page as app…" → Install.', 'Microsoft Edge: … menu → Apps → "Install this site as an app".', 'Mac par Safari (macOS Sonoma 14 ya naya): upar File menu → "Add to Dock".', 'Iske baad app apni alag window aur icon ke saath Start menu ya Dock se khulega.', 'Agar aapke paas is app ki .html file hai, to use double-click karke bina internet ke bhi chala sakte ho.'],
   sheetDocH: 'Vistrit vivran'
 });
-Object.assign(UI.hi, { dlAppIntro: 'सामान्य प्रोग्राम की तरह इंस्टॉल करें, Start मेनू या Applications में अपने आइकन के साथ:', dlWin: 'Windows ऐप (.exe)', dlMac: 'Mac ऐप (.zip)', dlAppNote: 'Windows पहली बार "Windows protected your PC" दिखा सकता है: More info दबाएँ, फिर Run anyway। Mac पर zip के अंदर वाला नोट पढ़ें।', dlOrBrowser: 'या ब्राउज़र से इंस्टॉल करें:',
+Object.assign(UI.hi, { dlAppIntro: 'सामान्य प्रोग्राम की तरह इंस्टॉल करें, Start मेनू या Applications में अपने आइकन के साथ:', dlWin: 'Windows ऐप (.exe)', dlMac: 'Mac ऐप (.dmg)', dlAppNote: 'Windows पहली बार "Windows protected your PC" दिखा सकता है: More info दबाएँ, फिर Run anyway। Mac: .dmg खोलें, ऐप को Applications में खींचें; पहली बार System Settings > Privacy & Security > Open Anyway दबाना पड़ता है।', dlOrBrowser: 'या ब्राउज़र से इंस्टॉल करें:',
   secSheet: 'पूरी कुंडली (एक पेज)', sheetNote: 'ज्योतिषाचार्य कुंडली में सबसे पहले जो देखते हैं, वह सब एक पेज पर: जन्म विवरण, पंचांग, अवकहड़ा, तीन चार्ट, गति-स्थिति-अवस्था-कारक के साथ पूरा ग्रह स्पष्ट, भाव स्पष्ट, दशा, दृष्टि और मैत्री।',
   viewMode: 'देखने का तरीका', hmSimple: 'सरल', hmPro: 'विस्तृत', nowName: 'अभी का समय (प्रश्न कुंडली)', nowBtn: 'अभी का समय',
   sample: 'यह अभी के समय की (प्रश्न) कुंडली है, किसी व्यक्ति की नहीं। कुंडली बनाने के लिए जन्म विवरण डालें।',
@@ -4431,17 +4436,20 @@ function varshaDocx(D, T, nm, f) {
 Object.assign(UI.en, {
   aiSetT: 'AI settings (use your own AI key)', aiSetNote: 'The full AI report and your own questions need an AI account. Paste an API key from any one company below. The key stays only in this browser on this device and goes straight to that company, nowhere else. Any charges are on that account.',
   aiSetFree: 'Easiest start: Google Gemini. Google AI Studio gives a key without a card, with daily limits.', aiProv: 'AI company', aiKey: 'API key', aiModel: 'Model', aiGetKey: 'Get a key', aiSave: 'Save and test', aiRemove: 'Remove key',
-  aiOk: 'Working. Using {m}.', aiTesting: 'Checking the key…', aiBadKey: 'This key did not work. Check it or make a new one.', aiErr: 'The AI service returned an error:', aiNoKey: 'To use this, add your own AI key in "AI settings" on the Full report page.', aiNoKeyBtn: 'Open AI settings', aiRemoved: 'Key removed from this device.', aiNet: 'Could not reach the AI service. Check the internet connection.'
+  aiOk: 'Working. Using {m}.', aiTesting: 'Checking the key…', aiBadKey: 'This key did not work. Check it or make a new one.', aiErr: 'The AI service returned an error:', aiNoKey: 'To use this, add your own AI key in "AI settings" on the Full report page.', aiNoKeyBtn: 'Open AI settings', aiRemoved: 'Key removed from this device.', aiNet: 'Could not reach the AI service. Check the internet connection.',
+  aiLoginT: 'Easiest: log in and use AI', aiLoginNote: 'One click: log in at OpenRouter (Google sign-in works), press Authorize, and you come straight back here, ready. One account gives Gemini, Claude, GPT and more; some models are free with daily limits, others need a little credit there. Nothing to copy or paste.', aiLoginBtn: 'Log in with OpenRouter', aiLoginBack: 'Logged in. Setting up…', aiLoginFail: 'Login did not complete. Please try again.', aiCredit: 'This account has no credit for the chosen model. Pick a model ending in ":free", or add credit on OpenRouter.', aiAdvT: 'Or paste an API key (advanced)', aiLoginNA: 'One-click login works on the website and in the installed app, not in an offline file.', aiLogout: 'Log out', aiLoginWait: 'Finish logging in in the browser window that opened; this page sets itself up when you are done…'
 });
 Object.assign(UI.hn, {
   aiSetT: 'AI settings (apni AI key lagao)', aiSetNote: 'Poori AI report aur apne sawaal ke liye ek AI account chahiye. Neeche kisi bhi ek company ki API key daalo. Key sirf is device ke is browser mein rehti hai aur seedhe usi company ko jaati hai, kahin aur nahi. Koi kharcha ho to wo usi account par lagta hai.',
   aiSetFree: 'Sabse aasaan: Google Gemini. Google AI Studio se bina card ke key mil jaati hai, roz ki limit ke saath.', aiProv: 'AI company', aiKey: 'API key', aiModel: 'Model', aiGetKey: 'Key yahan se lo', aiSave: 'Save karo aur check karo', aiRemove: 'Key hatao',
-  aiOk: 'Chal raha hai. Model: {m}.', aiTesting: 'Key check ho rahi hai…', aiBadKey: 'Ye key nahi chali. Dobara check karo ya nayi key banao.', aiErr: 'AI service ne error diya:', aiNoKey: 'Iske liye Poori report page par "AI settings" mein apni AI key daalo.', aiNoKeyBtn: 'AI settings kholo', aiRemoved: 'Key is device se hata di.', aiNet: 'AI service tak nahi pahunch paaye. Internet check karo.'
+  aiOk: 'Chal raha hai. Model: {m}.', aiTesting: 'Key check ho rahi hai…', aiBadKey: 'Ye key nahi chali. Dobara check karo ya nayi key banao.', aiErr: 'AI service ne error diya:', aiNoKey: 'Iske liye Poori report page par "AI settings" mein apni AI key daalo.', aiNoKeyBtn: 'AI settings kholo', aiRemoved: 'Key is device se hata di.', aiNet: 'AI service tak nahi pahunch paaye. Internet check karo.',
+  aiLoginT: 'Sabse aasaan: login karke AI chalao', aiLoginNote: 'Ek click: OpenRouter par login karo (Google se bhi ho jata hai), Authorize dabao, aur seedhe yahin wapas aa jaoge, sab taiyaar. Ek hi account se Gemini, Claude, GPT aur kai AI milte hain; kuch models roz ki limit ke saath free hain, baaki ke liye wahan thoda credit daalna hota hai. Kuch copy-paste nahi karna.', aiLoginBtn: 'OpenRouter se login karo', aiLoginBack: 'Login ho gaya. Set ho raha hai…', aiLoginFail: 'Login poora nahi hua. Dobara koshish karo.', aiCredit: 'Is account mein is model ke liye credit nahi hai. ":free" wala model chuno, ya OpenRouter par credit daalo.', aiAdvT: 'Ya API key daalo (advanced)', aiLoginNA: 'Ek-click login website aur installed app mein chalta hai, offline file mein nahi.', aiLogout: 'Logout', aiLoginWait: 'Jo browser khula hai usme login poora karo; ho jaane par yahan apne aap set ho jayega…'
 });
 Object.assign(UI.hi, {
   aiSetT: 'AI सेटिंग (अपनी AI key लगाएँ)', aiSetNote: 'पूरी AI रिपोर्ट और अपने सवालों के लिए एक AI खाता चाहिए। नीचे किसी भी एक कंपनी की API key डालें। key सिर्फ़ इस डिवाइस के इस ब्राउज़र में रहती है और सीधे उसी कंपनी को जाती है, कहीं और नहीं। कोई शुल्क हो तो वह उसी खाते पर लगता है।',
   aiSetFree: 'सबसे आसान: Google Gemini। Google AI Studio से बिना कार्ड के key मिल जाती है, रोज़ की सीमा के साथ।', aiProv: 'AI कंपनी', aiKey: 'API key', aiModel: 'मॉडल', aiGetKey: 'key यहाँ से लें', aiSave: 'सेव करें और जाँचें', aiRemove: 'key हटाएँ',
-  aiOk: 'चल रहा है। मॉडल: {m}।', aiTesting: 'key जाँची जा रही है…', aiBadKey: 'यह key नहीं चली। दोबारा जाँचें या नई key बनाएँ।', aiErr: 'AI सेवा ने त्रुटि दी:', aiNoKey: 'इसके लिए पूरी रिपोर्ट पेज पर "AI सेटिंग" में अपनी AI key डालें।', aiNoKeyBtn: 'AI सेटिंग खोलें', aiRemoved: 'key इस डिवाइस से हटा दी गई।', aiNet: 'AI सेवा तक नहीं पहुँच पाए। इंटरनेट जाँचें।'
+  aiOk: 'चल रहा है। मॉडल: {m}।', aiTesting: 'key जाँची जा रही है…', aiBadKey: 'यह key नहीं चली। दोबारा जाँचें या नई key बनाएँ।', aiErr: 'AI सेवा ने त्रुटि दी:', aiNoKey: 'इसके लिए पूरी रिपोर्ट पेज पर "AI सेटिंग" में अपनी AI key डालें।', aiNoKeyBtn: 'AI सेटिंग खोलें', aiRemoved: 'key इस डिवाइस से हटा दी गई।', aiNet: 'AI सेवा तक नहीं पहुँच पाए। इंटरनेट जाँचें।',
+  aiLoginT: 'सबसे आसान: लॉगिन करके AI चलाएँ', aiLoginNote: 'एक क्लिक: OpenRouter पर लॉगिन करें (Google से भी हो जाता है), Authorize दबाएँ, और सीधे यहीं वापस आ जाएँगे, सब तैयार। एक ही खाते से Gemini, Claude, GPT और कई AI मिलते हैं; कुछ मॉडल रोज़ की सीमा के साथ मुफ़्त हैं, बाकी के लिए वहाँ थोड़ा क्रेडिट डालना होता है। कुछ कॉपी-पेस्ट नहीं करना।', aiLoginBtn: 'OpenRouter से लॉगिन करें', aiLoginBack: 'लॉगिन हो गया। सेट हो रहा है…', aiLoginFail: 'लॉगिन पूरा नहीं हुआ। दोबारा कोशिश करें।', aiCredit: 'इस खाते में इस मॉडल के लिए क्रेडिट नहीं है। ":free" वाला मॉडल चुनें, या OpenRouter पर क्रेडिट डालें।', aiAdvT: 'या API key डालें (advanced)', aiLoginNA: 'एक-क्लिक लॉगिन वेबसाइट और इंस्टॉल ऐप में चलता है, ऑफ़लाइन फ़ाइल में नहीं।', aiLogout: 'लॉगआउट', aiLoginWait: 'जो ब्राउज़र खुला है उसमें लॉगिन पूरा करें; हो जाने पर यहाँ अपने आप सेट हो जाएगा…'
 });
 
 const BYOK_OK = !LITE && typeof window !== 'undefined' && typeof window.claude === 'undefined' && typeof fetch === 'function';
@@ -4458,7 +4466,7 @@ const verKey = id => (String(id).match(/\d+(\.\d+)?/g) || []).map(Number);
 const verCmp = (a, b) => { const x = verKey(a), y = verKey(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; };
 function aiErrFrom(status, body) {
   let msg = ''; try { const j = JSON.parse(body); msg = (j.error && (j.error.message || j.error.type)) || j.message || ''; } catch (e) { msg = String(body || '').slice(0, 200); }
-  const e = new Error(msg); e.code = status === 401 || status === 403 || /api.?key|auth/i.test(msg) && status === 400 ? 'bad_key' : status === 429 ? 'rate_limited' : 'ai_error'; e.detail = msg; return e;
+  const e = new Error(msg); e.code = status === 402 ? 'credit' : status === 401 || status === 403 || /api.?key|auth/i.test(msg) && status === 400 ? 'bad_key' : status === 429 ? 'rate_limited' : 'ai_error'; e.detail = msg; return e;
 }
 function aiHeaders(p, key) {
   if (p === 'gemini') return { 'x-goog-api-key': key, 'content-type': 'application/json' };
@@ -4483,8 +4491,10 @@ async function aiListModels(p, key) {
     return { ids, def: minis[0] || ids.sort(verCmp)[0] };
   }
   if (p === 'anthropic') { const ids = (j.data || []).map(m => m.id); return { ids, def: ids.find(id => /sonnet/.test(id)) || ids[0] }; }
-  const ids = (j.data || []).map(m => m.id);
-  return { ids: ['openrouter/auto', ...ids.filter(id => /:free$/.test(id)).slice(0, 40), ...ids.filter(id => !/:free$/.test(id)).slice(0, 60)], def: 'openrouter/auto' };
+  const ids = (j.data || []).map(m => m.id), free = (j.data || []).filter(m => /:free$/.test(m.id) || (m.pricing && +m.pricing.prompt === 0 && +m.pricing.completion === 0)).map(m => m.id);
+  const pref = [/^google\/gemini/, /^deepseek\//, /^meta-llama\/llama-[3-9]/, /^qwen\//, /^mistralai\//], fs = free.filter(id => !/vision|vl-|coder|embed|guard/.test(id)).sort(verCmp);
+  let def = ''; for (const re of pref) { def = fs.find(id => re.test(id)); if (def) break; }
+  return { ids: [...free, 'openrouter/auto', ...ids.filter(id => !free.includes(id)).slice(0, 80)], def: def || fs[0] || 'openrouter/auto' };
 }
 async function aiStream(cfg, prompt, opts = {}) {
   const { p, key, model } = cfg, H = aiHeaders(p, key);
@@ -4548,7 +4558,7 @@ async function aiSaveTest() {
     await aiStream(cfg, 'Reply with the single word: OK', {});
     aiSet(cfg); sampleFn = makeByokSample(); byokStatus(t('aiOk').replace('{m}', model), 'ok'); syncAiUi();
   } catch (e) {
-    byokStatus(e.code === 'bad_key' ? t('aiBadKey') : e.code === 'rate_limited' ? t('limited') : e.code === 'net' ? t('aiNet') : `${t('aiErr')} ${e.detail || e.message || ''}`, 'bad');
+    byokStatus(e.code === 'bad_key' ? t('aiBadKey') : e.code === 'credit' ? t('aiCredit') : e.code === 'rate_limited' ? t('limited') : e.code === 'net' ? t('aiNet') : `${t('aiErr')} ${e.detail || e.message || ''}`, 'bad');
   }
   $('#bAiSave').disabled = false;
 }
@@ -4558,6 +4568,51 @@ function syncAiUi() {
   if ($('#genStatus') && !busy) $('#genStatus').textContent = has ? '' : t('aiNoKey');
   if ($('#askHint')) $('#askHint').hidden = has;
 }
+// ---------- one-click login (OpenRouter OAuth PKCE): no key to copy ----------
+const OR_CAN_LOGIN = () => /^https:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ssGet = k => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch (e) { return null; } };
+const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { } try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } };
+const ssDel = k => { try { sessionStorage.removeItem(k); } catch (e) { } try { localStorage.removeItem(k); } catch (e) { } };
+async function orLogin() {
+  const ver = b64url(crypto.getRandomValues(new Uint8Array(48))), st = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  const ch = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ver)));
+  ssSet('kundli-or-ver', ver); ssSet('kundli-or-state', st);
+  const authUrl = cb => `https://openrouter.ai/auth?callback_url=${encodeURIComponent(cb)}&code_challenge=${ch}&code_challenge_method=S256&state=${st}&key_label=${encodeURIComponent('Kundli Report Maker')}`;
+  if (window.__DESKTOP_APP__) {
+    // installed app: sign in happens in the normal browser (Google sign-in is blocked inside app windows); the local server catches the code
+    window.open(authUrl(location.origin + '/oauth-cb'), '_blank');
+    byokStatus(t('aiLoginWait'));
+    for (let i = 0; i < 300; i++) {
+      await new Promise(r => setTimeout(r, 2000));
+      let r; try { r = await fetch('/oauth-code?state=' + encodeURIComponent(st), { cache: 'no-store' }); } catch (e) { continue; }
+      if (r.status === 200) { const j = await r.json().catch(() => ({})); if (j.code) { await orExchange(j.code, ver); return; } }
+    }
+    byokStatus(t('aiLoginFail'), 'bad');
+    return;
+  }
+  location.href = authUrl(location.origin + location.pathname);
+}
+async function orExchange(code, ver) {
+  ssDel('kundli-or-ver'); ssDel('kundli-or-state');
+  byokStatus(t('aiLoginBack'));
+  try {
+    const r = await fetch('https://openrouter.ai/api/v1/auth/keys', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, code_verifier: ver, code_challenge_method: 'S256' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.key) throw aiErrFrom(r.status, JSON.stringify(j));
+    $('#aiProv').value = 'openrouter'; $('#aiKey').value = j.key; $('#aiModel').value = ''; $('#aiGet').href = AI_PROV.openrouter.url;
+    await aiSaveTest();
+  } catch (e) { byokStatus(t('aiLoginFail') + (e.detail ? ' (' + e.detail + ')' : ''), 'bad'); }
+}
+async function orFinish() {
+  const q = new URLSearchParams(location.search), code = q.get('code'); if (!code) return false;
+  const st = q.get('state'), ver = ssGet('kundli-or-ver'), want = ssGet('kundli-or-state');
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
+  go('s-report'); $('#aiSet').open = true;
+  if (!ver || (want && st !== want)) { byokStatus(t('aiLoginFail'), 'bad'); return true; }
+  await orExchange(code, ver);
+  return true;
+}
 function initByok() {
   if (!BYOK_OK) return;
   if (aiGet()) sampleFn = makeByokSample();
@@ -4566,7 +4621,12 @@ function initByok() {
   $('#bAiSave').addEventListener('click', aiSaveTest);
   $('#bAiDel').addEventListener('click', () => { aiSet(null); sampleFn = null; $('#aiKey').value = ''; byokStatus(t('aiRemoved')); syncAiUi(); });
   $('#bAiShow').addEventListener('click', () => { const k = $('#aiKey'); k.type = k.type === 'password' ? 'text' : 'password'; });
-  $('#bAskSet').addEventListener('click', () => { go('s-report'); $('#aiSet').open = true; setTimeout(() => { try { $('#aiKey').focus(); } catch (e) { } }, 50); });
+  $('#bAskSet').addEventListener('click', () => { go('s-report'); $('#aiSet').open = true; setTimeout(() => { try { $('#bOrLogin').focus(); } catch (e) { } }, 50); });
+  const can = OR_CAN_LOGIN() && !!(window.crypto && crypto.subtle);
+  $('#bOrLogin').hidden = !can; $('#orNA').hidden = can;
+  $('#bOrLogin').addEventListener('click', () => { orLogin().catch(() => byokStatus(t('aiLoginFail'), 'bad')); });
+  if (aiGet()) $('#aiAdv').open = aiGet().p !== 'openrouter';
+  orFinish();
 }
 
 // ---------- wiring ----------

@@ -1,0 +1,70 @@
+name: Build Mac app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop-mac/**', '.github/workflows/mac-app.yml']
+permissions:
+  contents: write
+concurrency:
+  group: mac-app
+  cancel-in-progress: true
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app, dmg and zip
+        run: |
+          set -euo pipefail
+          cd desktop-mac
+          mkdir -p build
+          swiftc -O -target arm64-apple-macos11.3 -o build/app-arm64 App.swift -framework Cocoa -framework WebKit
+          swiftc -O -target x86_64-apple-macos11.3 -o build/app-x86 App.swift -framework Cocoa -framework WebKit
+          APP="build/Kundli Report Maker.app"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          lipo -create build/app-arm64 build/app-x86 -output "$APP/Contents/MacOS/KundliReportMaker"
+          cp kundli-server "$APP/Contents/Resources/kundli-server"
+          chmod +x "$APP/Contents/MacOS/KundliReportMaker" "$APP/Contents/Resources/kundli-server"
+          cp Info.plist "$APP/Contents/Info.plist"
+          cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+          printf 'APPL????' > "$APP/Contents/PkgInfo"
+          codesign --force --sign - "$APP/Contents/Resources/kundli-server"
+          codesign --force --sign - "$APP"
+          codesign --verify --verbose "$APP"
+          mkdir -p dmg
+          cp -R "$APP" dmg/
+          ln -s /Applications dmg/Applications
+          cp "Pehle Ye Padhein - Read Me.txt" dmg/
+          for i in 1 2 3 4 5; do hdiutil create -volname "Kundli Report Maker" -srcfolder dmg -ov -format UDZO build/Kundli-Report-Maker-Mac.dmg && break; sleep 5; done
+          test -f build/Kundli-Report-Maker-Mac.dmg
+          (cd build && ditto -c -k --keepParent "Kundli Report Maker.app" Kundli-Report-Maker-Mac.zip)
+          ls -la build
+      - name: Smoke test, local server
+        run: |
+          set -e
+          APP="desktop-mac/build/Kundli Report Maker.app"
+          (sleep 15 | "$APP/Contents/Resources/kundli-server" --serve) &
+          sleep 4
+          curl -fsS http://localhost:47811/__kundli
+          curl -fsS http://localhost:47811/ | grep -q "Kundli Report Maker"
+          sleep 12
+      - name: Smoke test, app window starts
+        continue-on-error: true
+        run: |
+          APP="desktop-mac/build/Kundli Report Maker.app"
+          "$APP/Contents/MacOS/KundliReportMaker" & PID=$!
+          sleep 10
+          curl -fsS http://localhost:47811/__kundli && echo " app server up"
+          kill $PID || true
+      - name: Put the builds into downloads/
+        run: |
+          set -e
+          cp desktop-mac/build/Kundli-Report-Maker-Mac.dmg downloads/
+          cp desktop-mac/build/Kundli-Report-Maker-Mac.zip downloads/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/Kundli-Report-Maker-Mac.dmg downloads/Kundli-Report-Maker-Mac.zip
+          git commit -m "Mac app build" || exit 0
+          git pull --rebase
+          git push

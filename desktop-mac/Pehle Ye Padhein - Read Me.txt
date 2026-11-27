@@ -1,0 +1,12 @@
+KUNDLI REPORT MAKER – MAC
+
+1. "Kundli Report Maker" ko bagal wale Applications folder par drag karein.
+2. Applications se app kholein. Pehli baar Mac roke to:
+   System Settings > Privacy & Security > neeche "Open Anyway" dabayein,
+   phir app dobara kholein. Ye sirf ek baar karna hota hai.
+3. App apni khud ki window mein khulti hai. Saved kundliyan isi Mac par rehti hain.
+
+1. Drag "Kundli Report Maker" onto the Applications folder.
+2. Open it from Applications. If macOS blocks it the first time:
+   System Settings > Privacy & Security > "Open Anyway", then open it again.
+3. The app opens in its own window. Saved kundlis stay on this Mac.
