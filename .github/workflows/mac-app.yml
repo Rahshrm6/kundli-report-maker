@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['desktop-mac/**', '.github/workflows/mac-app.yml']
+    paths: ['desktop-mac/**', 'index.html', 'sw.js', 'manifest.webmanifest', '.github/workflows/mac-app.yml']
 permissions:
   contents: write
 concurrency:
@@ -49,6 +49,10 @@ jobs:
           curl -fsS http://localhost:47811/__kundli
           curl -fsS http://localhost:47811/ | grep -q "Kundli Report Maker"
           curl -fsS http://localhost:47811/sw.js | grep -q "kundli-report-maker-"
+          # the app must carry the same web files as this commit, or the build stops here
+          curl -fsS http://localhost:47811/sw.js | cmp - sw.js
+          curl -fsS http://localhost:47811/manifest.webmanifest | cmp - manifest.webmanifest
+          curl -fsS http://localhost:47811/ | grep -v '^<script>window.__DESKTOP_APP__=1;' | cmp - index.html
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: other.example' http://localhost:47811/__kundli)" = 403
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:47811/)" = 405
           sleep 10
