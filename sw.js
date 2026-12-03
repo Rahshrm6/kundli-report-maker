@@ -1,6 +1,6 @@
 // keeps the app working offline once opened; the page itself is fetched fresh when online so updates arrive.
 // Only this app's own caches are touched: other sites on the same address keep theirs.
-const PREFIX = 'kundli-report-maker-', C = PREFIX + '20261203a';
+const PREFIX = 'kundli-report-maker-', C = PREFIX + '20261203b';
 const OLD = /^kundli-20\d{6}[a-z]?$/; // names used by earlier versions of this app
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png', './favicon-32.png'];
 // the desktop app's own local addresses (sign-in hand-off and health checks) are never cached

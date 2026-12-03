@@ -34,9 +34,9 @@ test('Tara koota keeps the classical rule: only 3rd, 5th and 7th taras lose poin
 });
 
 test('Shadbala Hora uses 60-minute horas from sunrise and stays finite where the Sun does not rise', () => {
-  const c = A.makeChart({ y: 1991, m: 8, d: 27, hh: 8, mm: 5, ss: 0, tz: 5.5, lat: 30.17, lon: 77.30, name: 't' });
+  const c = A.makeChart({ y: 2000, m: 1, d: 1, hh: 10, mm: 30, ss: 0, tz: 5.5, lat: 28.61, lon: 77.21, name: 't' });  // Saturday, Delhi, sunrise 07:13
   const s = A.shadbala(c);
-  assert.equal(s.weekLord, 'Mars'); assert.equal(s.horaLord, 'Venus');
+  assert.equal(s.weekLord, 'Saturn'); assert.equal(s.horaLord, 'Sun');  // 4th hora after sunrise
   const polar = A.shadbala(A.makeChart({ y: 2026, m: 12, d: 15, hh: 12, mm: 0, ss: 0, tz: 1, lat: 69.65, lon: 18.96, name: 'p' }));
   assert.ok(Object.values(polar.planets).every(x => Number.isFinite(x.total)));
 });
@@ -47,7 +47,7 @@ test('Ashtottari gives Abhijit its own share in the Saturn group', () => {
   const ab = fn.aoPart(278); assert.equal(ab.g, 4); assert.equal(ab.part, 2);          // Abhijit
   const sr = fn.aoPart(285); assert.equal(sr.part, 3);                                  // rest of Shravana
   const ua = fn.aoPart(270); assert.equal(ua.part, 1); assert.ok(Math.abs(ua.f - (270 - 800 / 3) / 10) < 1e-9);
-  const c = A.makeChart({ y: 1991, m: 8, d: 27, hh: 8, mm: 5, ss: 0, tz: 5.5, lat: 30.17, lon: 77.30, name: 't' });
+  const c = A.makeChart({ y: 2000, m: 1, d: 1, hh: 10, mm: 30, ss: 0, tz: 5.5, lat: 28.61, lon: 77.21, name: 't' });
   const ao = fn.ashtottari(c); assert.ok(ao.length >= 8 && ao.every(m => m.end > m.start));
 });
 
