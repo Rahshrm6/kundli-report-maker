@@ -13,7 +13,7 @@ jobs:
   mac:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Build app, dmg and zip
         run: |
           set -euo pipefail
@@ -48,7 +48,10 @@ jobs:
           sleep 4
           curl -fsS http://localhost:47811/__kundli
           curl -fsS http://localhost:47811/ | grep -q "Kundli Report Maker"
-          sleep 12
+          curl -fsS http://localhost:47811/sw.js | grep -q "kundli-report-maker-"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: other.example' http://localhost:47811/__kundli)" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:47811/)" = 405
+          sleep 10
       - name: Smoke test, app window starts
         continue-on-error: true
         run: |

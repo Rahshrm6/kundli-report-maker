@@ -61,7 +61,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     }
 
     func fail(_ s: String) {
-        web.loadHTMLString("<body style='font:16px -apple-system;padding:2em'><h3>\(appName)</h3><p>Could not start: \(s)</p></body>", baseURL: nil)
+        // the message can contain text from the system, so it is escaped before it goes into the page
+        let safe = s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;")
+            .replacingOccurrences(of: ">", with: "&gt;").replacingOccurrences(of: "\"", with: "&quot;").replacingOccurrences(of: "'", with: "&#39;")
+        web.loadHTMLString("<body style='font:16px -apple-system;padding:2em'><h3>\(appName)</h3><p>Could not start: \(safe)</p></body>", baseURL: nil)
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
